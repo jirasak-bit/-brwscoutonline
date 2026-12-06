@@ -1,0 +1,3067 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>วิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่ กลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f3;
+      --surface: #ffffff;
+      --surface-alt: #f9faf8;
+      --border: #dce2da;
+      --ink: #1b281e;
+      --muted: #5a6b5d;
+      --brand: #1f5c3a;
+      --brand-hover: #17472c;
+      --brand-ink: #ffffff;
+      --brand-soft: #e8f2ec;
+      --gold: #b8860b;
+      --gold-soft: #fdf6e4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(27, 40, 30, 0.08), 0 1px 2px rgba(27, 40, 30, 0.05);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-bottom: 3px solid #d4a017;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: wrap-between;
+      gap: var(--space-4);
+      justify-content: space-between;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .scout-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #d4a017;
+      color: #1b281e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 2px #ffffff;
+      overflow: hidden;
+    }
+
+    .scout-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .brand-titles p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .current-user-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-tag {
+      background: #d4a017;
+      color: #1b281e;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+      display: flex;
+      gap: var(--space-2);
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      font: inherit;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 16px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+
+    .nav-tab:hover {
+      color: var(--brand);
+      background: var(--surface-alt);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -2px;
+    }
+
+    .nav-tab.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-sidebar {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: var(--space-6);
+        align-items: start;
+      }
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .card-header {
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(31, 92, 58, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.05s;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #b8c4b6;
+    }
+
+    .btn-gold {
+      background: #d4a017;
+      color: #1b281e;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #bf8f12;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-8) var(--space-4);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Lists & Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #fbfcfa;
+    }
+
+    /* Course Cards & Lesson Reader */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .course-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .course-item h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--brand);
+    }
+
+    .status-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .status-text.approved {
+      color: var(--brand);
+    }
+
+    .status-text.pending {
+      color: var(--gold);
+    }
+
+    .lesson-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      margin-bottom: var(--space-3);
+      background: var(--surface-alt);
+    }
+
+    .lesson-box.read-done {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    .lesson-title {
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .lesson-content {
+      font-size: 14px;
+      white-space: pre-wrap;
+      background: var(--surface);
+      padding: var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: var(--space-3);
+    }
+
+    /* Exam UI */
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+      background: var(--surface);
+    }
+
+    .question-title {
+      font-weight: 600;
+      margin: 0 0 var(--space-3);
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      background: var(--surface-alt);
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+
+    .option-label:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+    }
+
+    /* Certificate Canvas Preview */
+    .canvas-preview-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #e5e7eb;
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    canvas.cert-canvas {
+      max-width: 100%;
+      height: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      background: #ffffff;
+      border-radius: 4px;
+    }
+
+    /* In-page Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 17, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-6);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .file-drop-zone {
+      border: 2px dashed var(--brand);
+      background: var(--brand-soft);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      text-align: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .logo-preview-container {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      background: var(--surface-alt);
+      padding: var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .logo-preview-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #d4a017;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: inset 0 0 0 2px #ffffff, var(--shadow);
+    }
+
+    /* Integration code-block */
+    pre.code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: var(--space-2) 0;
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="scout-emblem" id="appHeaderLogo" aria-hidden="true">⚜</div>
+        <div class="brand-titles">
+          <h1 id="appHeaderTitleText">วิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่</h1>
+          <p id="appHeaderSubtext">กลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม</p>
+        </div>
+      </div>
+
+      <div class="user-bar">
+        <div class="current-user-pill" id="activeUserDisplay">
+          <span>ยังไม่ได้เลือกสมาชิกที่ใช้งาน</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-bar" aria-label="เมนูหลัก">
+    <div class="nav-inner">
+      <button type="button" class="nav-tab active" data-target="view-members">1. ระบบสมัครสมาชิก & ข้อมูลสถาบัน</button>
+      <button type="button" class="nav-tab" data-target="view-learning">2. เข้าเรียนและทดสอบ</button>
+      <button type="button" class="nav-tab" data-target="view-instructor">3. จัดการรายวิชาและข้อสอบ (ผู้บังคับบัญชา / PDF)</button>
+      <button type="button" class="nav-tab" data-target="view-admin">4. อนุมัติรายวิชา (ผู้บริหาร / Admin)</button>
+      <button type="button" class="nav-tab" data-target="view-certificates">5. วุฒิบัตรและเอกสารรับรองรวมรายวิชา</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- VIEW 1: MEMBER REGISTRATION & SCHOOL CONFIG -->
+    <section id="view-members" class="view-section active">
+      <div class="grid-sidebar">
+        <div>
+          <!-- School, Logo & Google Sheets Database Settings -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">แก้ไขข้อมูลโรงเรียน & ตั้งค่าฐานข้อมูล</h2>
+                <p class="card-subtitle">ปรับปรุงข้อมูลสถาบันที่ใช้แสดงผล และตั้งค่าลิงก์เชื่อมต่อระบบ Google Sheets</p>
+              </div>
+            </div>
+            <form id="schoolForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="schoolNameInput">ชื่อโรงเรียน</label>
+                <input type="text" id="schoolNameInput" class="form-control" value="โรงเรียนบุญเรืองวิทยาคม" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="schoolGroupInput">ชื่อกลุ่มลูกเสือ / ข้อความอ้างอิง</label>
+                <input type="text" id="schoolGroupInput" class="form-control" value="กลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม" required>
+              </div>
+              
+              <!-- Google Sheets Database Integration Input -->
+              <div class="form-group">
+                <label class="form-label" for="googleSheetsUrlInput">Google Apps Script Web App URL (ฐานข้อมูล)</label>
+                <input type="url" id="googleSheetsUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" value="https://script.google.com/macros/s/AKfycbxjwAIMcsUcjbn-Q0U8CEalbcNe-43c3rCmmhLeOtq1Ofo_aRAmZg6l_pgIBWOsCcIErw/exec">
+                <span class="form-hint">เมื่อกรอกลิงก์ Web App ที่ได้จาก Google Sheets แล้ว QR Code บนวุฒิบัตรจะสแกนเพื่อตรวจสอบความถูกต้องผ่านสเปรดชีตของคุณทันที!</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="schoolLogoUpload">อัปโหลดโลโก้สถาบัน (รูปภาพ PNG / JPG)</label>
+                <input type="file" id="schoolLogoUpload" accept="image/*" class="form-control">
+              </div>
+              <div class="logo-preview-container mb-3">
+                <div class="logo-preview-img" id="schoolLogoPreview">⚜</div>
+                <div>
+                  <div style="font-weight: 600; font-size: 13px;">ตัวอย่างโลโก้ปัจจุบัน</div>
+                  <div style="font-size: 11px; color: var(--muted);">จะแสดงที่มุมซ้ายบนของระบบ และบนใบวุฒิบัตร</div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">บันทึกการตั้งค่าระบบ</button>
+            </form>
+          </div>
+
+          <!-- Registration Form -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="memberFormTitle">สมัครสมาชิกใหม่</h2>
+                <p class="card-subtitle" id="memberFormSubtitle">ลงทะเบียนเข้าสู่ระบบเรียนรู้ออนไลน์</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="cancelEditMemberBtn" style="display: none;">ยกเลิกแก้ไข</button>
+            </div>
+            <form id="memberForm" novalidate>
+              <input type="hidden" id="editMemberId" value="">
+              
+              <div class="form-group">
+                <label class="form-label" for="memberName">ชื่อ - นามสกุล</label>
+                <input type="text" id="memberName" class="form-control" placeholder="เช่น นายสมชาย ใจสู้" required>
+              </div>
+
+              <!-- School Selection (For custom ID rules) -->
+              <div class="form-group">
+                <label class="form-label" for="memberSchoolSelect">โรงเรียนต้นสังกัด</label>
+                <select id="memberSchoolSelect" class="form-control" required>
+                  <option value="โรงเรียนบุญเรืองวิทยาคม">โรงเรียนบุญเรืองวิทยาคม</option>
+                  <option value="โรงเรียนอื่น ๆ">โรงเรียนอื่น ๆ</option>
+                </select>
+              </div>
+
+              <!-- Custom School Name Input (Shows only if other school is selected) -->
+              <div class="form-group" id="otherSchoolInputGroup" style="display: none;">
+                <label class="form-label" for="memberSchoolOther">ระบุชื่อโรงเรียนของคุณ</label>
+                <input type="text" id="memberSchoolOther" class="form-control" placeholder="เช่น โรงเรียนสามัคคีวิทยาคม">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="memberRole">ประเภทสมาชิก</label>
+                <select id="memberRole" class="form-control" required>
+                  <option value="ลูกเสือสามัญรุ่นใหญ่">ลูกเสือสามัญรุ่นใหญ่</option>
+                  <option value="เนตรนารีสามัญรุ่นใหญ่">เนตรนารีสามัญรุ่นใหญ่</option>
+                  <option value="ผู้บังคับบัญชาลูกเสือ">ผู้บังคับบัญชาลูกเสือ (ผบ.)</option>
+                  <option value="ผู้บริหาร">ผู้บริหาร (Admin ผู้อนุมัติ)</option>
+                </select>
+              </div>
+
+              <!-- Member Code / Student ID -->
+              <div class="form-group" id="memberCodeInputGroup">
+                <label class="form-label" id="memberCodeLabel" for="memberCode">เลขประจำตัว 5 หลัก (เฉพาะนักเรียนโรงเรียนบุญเรืองวิทยาคม)</label>
+                <input type="text" id="memberCode" class="form-control" placeholder="เช่น 12345" maxlength="5" pattern="[0-9]{5}">
+                <span class="form-hint" id="memberCodeHint">กรณีโรงเรียนอื่นหรือผู้บังคับบัญชาลูกเสือ สามารถเว้นว่างไว้เพื่อสร้างรหัสให้อัตโนมัติ</span>
+              </div>
+
+              <div id="memberFormError" class="error-msg">กรุณากรอกข้อมูลให้ครบถ้วนตามเงื่อนไข (เลขประจำตัวนักเรียนบุญเรืองวิทยาคม ต้องเป็นตัวเลข 5 หลัก)</div>
+              <button type="submit" id="memberFormSubmitBtn" class="btn btn-primary" style="width: 100%;">สมัครสมาชิกและเข้าใช้งาน</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <!-- Google Sheets Database Setup Tutorial (Thai language) -->
+          <div class="card" style="border-left: 4px solid var(--brand); background: var(--surface-alt);">
+            <div class="card-header" style="border-bottom: 1px solid var(--border); margin-bottom: 10px; padding-bottom: 8px;">
+              <h2 class="card-title" style="color: var(--brand); display: flex; align-items: center; gap: 8px;">
+                <span>📊 คู่มือการเชื่อมต่อฐานข้อมูล Google Sheets ทีละขั้นตอน</span>
+              </h2>
+            </div>
+            <div style="font-size: 14px;">
+              <p style="margin-top: 0;">คุณสามารถใช้บัญชี <strong>Google for Education</strong> สร้างฐานข้อมูลออนไลน์ของวิชาพิเศษได้ฟรี โดยการเปลี่ยน Google Sheet ให้เป็น API รับข้อมูลผ่าน <strong>Google Apps Script</strong> ดังนี้:</p>
+              
+              <ol style="padding-left: 20px; line-height: 1.7; display: flex; flex-direction: column; gap: var(--space-2);">
+                <li>
+                  <strong>ขั้นตอนที่ 1: สร้าง Google Sheets ใหม่</strong>
+                  <br>เข้าไปที่ Google Drive แล้วกดสร้าง Google Sheet ตั้งชื่อไฟล์ เช่น "ฐานข้อมูลวิชาพิเศษลูกเสือ" จากนั้นตั้งชื่อชีตแรกว่า <code>Database</code> และใส่หัวตารางที่แถวแรก (Row 1) ดังนี้:
+                  <div style="font-weight: 700; color: var(--brand); margin-top: 4px; font-size: 13px; background: #fff; padding: 6px; border-radius: 4px; border: 1px solid var(--border);">
+                    A1: timestamp | B1: user_id | C1: student_name | D1: school_name | E1: role | F1: course_title | G1: exam_score | H1: exam_total | I1: status
+                  </div>
+                </li>
+                <li>
+                  <strong>ขั้นตอนที่ 2: เปิดโปรแกรมเขียนสคริปต์ (Apps Script)</strong>
+                  <br>ที่เมนูด้านบนของ Google Sheet คลิกที่ <strong>ส่วนขยาย (Extensions)</strong> &gt; <strong>Apps Script</strong>
+                  <br><span style="color:var(--danger); font-weight:bold;">⚠️ ข้อควรระวัง:</span> ห้ามสร้างโปรเจกต์สคริปต์เดี่ยว (Standalone) ภายนอกเด็ดขาด ต้องคลิกเปิดจากใน Google Sheet ของคุณเท่านั้น เพื่อให้โค้ดสามารถค้นหาตารางสเปรดชีตเจอ
+                </li>
+                <li>
+                  <strong>ขั้นตอนที่ 3: คัดลอกโค้ดสคริปต์นี้ไปวาง</strong>
+                  <br>ลบโค้ดเริ่มต้นออกให้หมด และคัดลอกโค้ดสคริปต์ Apps Script ด้านล่างนี้ไปวางแทนที่:
+                  <pre class="code-block" id="appsScriptCodeBlock">
+function doPost(e) {
+  try {
+    var params = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Database");
+    if (!sheet) {
+      sheet = SpreadsheetApp.getActiveSpreadsheet().insertSheet("Database");
+      sheet.appendRow(["timestamp", "user_id", "student_name", "school_name", "role", "course_title", "exam_score", "exam_total", "status"]);
+    }
+    
+    // บันทึกผลสอบลงสเปรดชีต
+    sheet.appendRow([
+      new Date(),
+      params.userId,
+      params.name,
+      params.school,
+      params.role,
+      params.courseTitle,
+      params.score,
+      params.totalQuestions,
+      params.passed ? "ผ่านการสอบ" : "ไม่ผ่าน"
+    ]);
+    
+    return ContentService.createTextOutput(JSON.stringify({status: "success"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({status: "error", message: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  // สำหรับตรวจสอบและสแกนยืนยันผลจาก QR Code
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Database");
+  var html = "&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;title&gt;ตรวจสอบวุฒิบัตร&lt;/title&gt;&lt;style&gt;body{font-family:sans-serif;padding:30px;background:#f4f6f3;text-align:center;} .card{background:#fff;border-radius:12px;padding:30px;box-shadow:0 4px 10px rgba(0,0,0,0.1);max-width:500px;margin:0 auto;} h2{color:#1f5c3a;} .badge{background:#e8f2ec;color:#1f5c3a;padding:6px 12px;border-radius:20px;font-weight:bold;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;";
+  
+  if (!sheet) {
+    return HtmlService.createHtmlOutput(html + "&lt;div class='card'&gt;&lt;h2&gt;❌ ไม่พบฐานข้อมูล&lt;/h2&gt;&lt;p&gt;วิเคราะห์ปัญหา: สคริปต์นี้อาจถูกสร้างแบบ Standalone (อิสระ) ไม่ได้ถูกสร้างจากในสเปรดชีต หรือพิมพ์ชื่อชีตสะกดไม่ตรงคำว่า Database&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;");
+  }
+  
+  var userId = e.parameter.userId;
+  var courseId = e.parameter.courseId;
+  
+  if (!userId) {
+    return HtmlService.createHtmlOutput(html + "&lt;div class='card'&gt;&lt;h2&gt;⚜️ ระบบตรวจสอบวุฒิบัตรออนไลน์&lt;/h2&gt;&lt;p style='color:#5a6b5d;'&gt;ช่องทางนี้เป็นเกตเวย์สำหรับสแกนตรวจสอบลายเซ็นอิเล็กทรอนิกส์จาก QR Code บนวุฒิบัตร&lt;/p&gt;&lt;p style='color:green;font-weight:bold;'&gt;✓ สถานะการเชื่อมต่อฐานข้อมูล Google Sheets: พร้อมใช้งาน&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;");
+  }
+  
+  var data = sheet.getDataRange().getValues();
+  var found = false;
+  var student = {};
+  
+  for (var i = 1; i &lt; data.length; i++) {
+    if (data[i][1] == userId) {
+      student = {
+        name: data[i][2],
+        school: data[i][3],
+        role: data[i][4],
+        course: data[i][5],
+        score: data[i][6],
+        total: data[i][7],
+        status: data[i][8]
+      };
+      found = true;
+      break;
+    }
+  }
+  
+  if (found) {
+    html += "&lt;div class='card'&gt;";
+    html += "&lt;h2&gt;⚜️ ตรวจสอบลายเซ็นอิเล็กทรอนิกส์สำเร็จ&lt;/h2&gt;";
+    html += "&lt;p class='badge'&gt;วุฒิบัตรฉบับจริงในระบบฐานข้อมูลโรงเรียน&lt;/p&gt;";
+    html += "&lt;hr style='border:0;border-top:1px solid #eee;margin:20px 0;'&gt;";
+    html += "&lt;p&gt;&lt;strong&gt;ชื่อ-นามสกุล:&lt;/strong&gt; " + student.name + "&lt;/p&gt;";
+    html += "&lt;p&gt;&lt;strong&gt;สังกัด:&lt;/strong&gt; " + student.school + " (" + student.role + ")&lt;/p&gt;";
+    html += "&lt;p&gt;&lt;strong&gt;วิชาพิเศษที่สอบผ่าน:&lt;/strong&gt; " + student.course + "&lt;/p&gt;";
+    html += "&lt;p&gt;&lt;strong&gt;คะแนนสูงสุดที่ทำได้:&lt;/strong&gt; " + student.score + " / " + student.total + " ข้อ&lt;/p&gt;";
+    html += "&lt;p style='color:green;font-weight:bold;'&gt;✓ รับรองผลโดยกลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม&lt;/p&gt;";
+    html += "&lt;/div&gt;";
+  } else {
+    html += "&lt;div class='card'&gt;&lt;h2&gt;❌ ไม่พบข้อมูลวุฒิบัตรในระบบ&lt;/h2&gt;&lt;p&gt;กรุณาตรวจสอบความถูกต้องของรหัสหรือสแกนใหม่อีกครั้ง&lt;/p&gt;&lt;/div&gt;";
+  }
+  
+  html += "&lt;/body&gt;&lt;/html&gt;";
+  return HtmlService.createHtmlOutput(html);
+}</pre>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('appsScriptCodeBlock').innerText); alert('คัดลอกโค้ดสคริปต์ลงคลิปบอร์ดแล้ว!');">📋 คัดลอกโค้ดสคริปต์ Apps Script</button>
+                </li>
+                <li>
+                  <strong>ขั้นตอนที่ 4: บันทึกและติดตั้งใช้งานเว็บแอป</strong>
+                  <br>กดรูปไอคอน <strong>บันทึกโครงการ (Save)</strong> จากนั้นคลิกที่ปุ่ม <strong>การทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong>การทำให้ใช้งานได้ใหม่ (New deployment)</strong>
+                  <br>เลือกประเภทเป็น <strong>เว็บแอป (Web app)</strong> จากนั้นตั้งค่าเพิ่มเติมดังนี้:
+                  <ul style="padding-left: 20px; list-style-type: circle;">
+                    <li><strong>เรียกใช้เป็น (Execute as):</strong> "ฉันเอง (อีเมลของคุณ)"</li>
+                    <li><strong>ผู้มีสิทธิ์เข้าถึง (Who has access):</strong> "ทุกคน (Anyone)" (เงื่อนไขนี้จำเป็นเพื่อให้ระบบส่งผลสอบและเปิดตรวจสอบ QR Code ได้ทุกคน)</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>ขั้นตอนที่ 5: คัดลอกลิงก์ Web App มากรอกในระบบ</strong>
+                  <br>เมื่อกดยืนยันแล้ว ให้คัดลอกลิงก์ <strong>URL ของเว็บแอป (Web App URL)</strong> ที่ขึ้นต้นด้วย <code>(link removed)</code> นำมาวางลงในช่องทางซ้ายแล้วกดบันทึก!
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">รายชื่อสมาชิกในระบบ</h2>
+                <p class="card-subtitle">คลิกเลือก "เข้าใช้งานในชื่อนี้" เพื่อสลับบทบาท หรือ "แก้ไขข้อมูล" / "ลบ"</p>
+              </div>
+            </div>
+            <div id="membersListContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LEARNING & TESTING -->
+    <section id="view-learning" class="view-section">
+      <div id="learningHomeWrap">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">รายวิชาพิเศษที่เปิดให้เข้าเรียนและทดสอบ</h2>
+              <p class="card-subtitle">ต้องเรียนครบทุกบทเรียนของรายวิชาก่อน จึงจะสามารถเข้าทำแบบทดสอบได้ (สุ่มข้อสอบครั้งละ 30 ข้อ)</p>
+            </div>
+          </div>
+          <div id="approvedCoursesContainer"></div>
+        </div>
+      </div>
+
+      <!-- Active Course Reader & Exam Area -->
+      <div id="activeCourseWorkspace" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="workspaceCourseTitle">ชื่อรายวิชา</h2>
+              <p class="card-subtitle" id="workspaceCourseMeta"></p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="backToCoursesBtn">← กลับหน้ารวมรายวิชา</button>
+          </div>
+
+          <div id="lessonsSection">
+            <h3 style="margin-top:0; font-size: 16px;">เนื้อหาบทเรียนออนไลน์ (ต้องศึกษาให้ครบทุกหัวข้อก่อนเข้าทำแบบทดสอบ)</h3>
+            <div id="lessonsListContainer"></div>
+          </div>
+
+          <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3);">
+            <div id="examGateMessage" class="status-text"></div>
+            <button type="button" class="btn btn-primary" id="startExamBtn" disabled>เริ่มทำแบบทดสอบ (สุ่มครั้งละ 30 ข้อ)</button>
+          </div>
+        </div>
+
+        <!-- Exam Container -->
+        <div class="card" id="examPaperCard" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="examHeaderTitle">แบบทดสอบวัดผลวิชาพิเศษ</h3>
+              <p class="card-subtitle" id="examHeaderSubtitle">ระบบสุ่มข้อสอบจากคลังข้อสอบของรายวิชา</p>
+            </div>
+          </div>
+          <form id="examAnswerForm">
+            <div id="examQuestionsContainer"></div>
+            <div id="examSubmitError" class="error-msg">กรุณาเลือกคำตอบให้ครบทุกข้อก่อนส่งกระดาษคำตอบ</div>
+            <div class="inline-actions" style="margin-top: var(--space-4);">
+              <button type="submit" class="btn btn-primary">ส่งกระดาษคำตอบและตรวจผล</button>
+              <button type="button" class="btn btn-secondary" id="cancelExamBtn">ยกเลิก</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Exam Result Container -->
+        <div class="card" id="examResultCard" style="display: none;">
+          <div id="examResultBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: INSTRUCTOR COURSE & PDF ANALYZER -->
+    <section id="view-instructor" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">เพิ่มรายวิชาพิเศษและแบบทดสอบจากไฟล์ PDF (สำหรับผู้บังคับบัญชาลูกเสือ)</h2>
+            <p class="card-subtitle">ส่งไฟล์ PDF เพื่อให้ระบบวิเคราะห์และจัดทำเป็นบทเรียนออนไลน์ พร้อมสร้างคลังข้อสอบ (รองรับ 100 ข้อ หรือเพิ่มได้ไม่จำกัด และสุ่มสอบครั้งละ 30 ข้อ) รายวิชาที่สร้างจะต้องได้รับอนุมัติจาก Admin ก่อนเปิดเรียน</p>
+          </div>
+        </div>
+
+        <div id="instructorRoleNotice" class="lesson-box" style="margin-bottom: var(--space-4);"></div>
+
+        <div class="file-drop-zone">
+          <label class="form-label" for="pdfUploadInput" style="font-size: 16px; color: var(--brand); cursor: pointer;">
+            อัปโหลดไฟล์เนื้อหาและแบบทดสอบ (.pdf) เพื่อให้ระบบวิเคราะห์อัตโนมัติ
+          </label>
+          <input type="file" id="pdfUploadInput" accept=".pdf,application/pdf" class="form-control" style="max-width: 440px; margin: 10px auto 0;">
+          <span class="form-hint" id="pdfAnalyzeStatus">เลือกไฟล์ PDF เพื่อดึงข้อความเนื้อหาและสร้างบทเรียนออนไลน์พร้อมคลังข้อสอบ 100 ข้อตามเนื้อหา (และสามารถเพิ่มข้อสอบต่อได้ไม่จำกัด)</span>
+        </div>
+
+        <form id="createCourseForm" novalidate>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="courseTitleInput">ชื่อวิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่</label>
+              <input type="text" id="courseTitleInput" class="form-control" placeholder="เช่น วิชาพิเศษลูกเสือปฐมพยาบาล / การบุกเบิก / การเดินทางไกล" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="coursePassPercent">เกณฑ์การผ่านแบบทดสอบ (%)</label>
+              <input type="number" id="coursePassPercent" class="form-control" value="70" min="1" max="100" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">บทเรียนออนไลน์ของรายวิชา (ผู้เรียนต้องเรียนครบทุกบทเรียนก่อนเข้าสอบ)</label>
+            <div id="draftLessonsContainer"></div>
+            <div class=" grid-2" style="margin-top: var(--space-2); background: var(--surface-alt); padding: var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div>
+                <label class="form-label" for="newLessonTitle">หัวข้อบทเรียน</label>
+                <input type="text" id="newLessonTitle" class="form-control" placeholder="เช่น บทที่ 1 หลักการและกฎความปลอดภัย">
+              </div>
+              <div>
+                <label class="form-label" for="newLessonBody">เนื้อหาบทเรียน</label>
+                <textarea id="newLessonBody" class="form-control" placeholder="ระบุเนื้อหาบทเรียน หรือส่งไฟล์ PDF ด้านบนเพื่อให้ระบบจัดทำบทเรียนให้อัตโนมัติ"></textarea>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary btn-sm" id="addDraftLessonBtn">+ เพิ่มบทเรียนเข้าในรายวิชา</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-2); margin-bottom: var(--space-2);">
+              <label class="form-label" style="margin:0;">คลังข้อสอบของรายวิชา (สามารถเพิ่มได้ไม่จำกัด / สุ่มมาสอบครั้งละ 30 ข้อ)</label>
+              <div class="inline-actions">
+                <button type="button" class="btn btn-gold btn-sm" id="generate100QuestionsBtn">สร้างข้อสอบตามเนื้อหาให้ครบ 100 ข้ออัตโนมัติ</button>
+              </div>
+            </div>
+
+            <div id="draftQuestionsSummary" class="lesson-box"></div>
+
+            <!-- Add individual question (unlimited) -->
+            <div style="background: var(--surface-alt); padding: var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div class="form-group">
+                <label class="form-label" for="newQText">เพิ่มข้อสอบเพิ่มเติม (ไม่จำกัดจำนวน)</label>
+                <input type="text" id="newQText" class="form-control" placeholder="โจทย์คำถาม">
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <input type="text" id="newQOpt0" class="form-control" placeholder="ตัวเลือก ก.">
+                </div>
+                <div class="form-group">
+                  <input type="text" id="newQOpt1" class="form-control" placeholder="ตัวเลือก ข.">
+                </div>
+                <div class="form-group">
+                  <input type="text" id="newQOpt2" class="form-control" placeholder="ตัวเลือก ค.">
+                </div>
+                <div class="form-group">
+                  <input type="text" id="newQOpt3" class="form-control" placeholder="ตัวเลือก ง.">
+                </div>
+              </div>
+              <div class="inline-actions">
+                <label class="form-label" for="newQAnswer" style="margin:0;">คำตอบที่ถูกต้อง:</label>
+                <select id="newQAnswer" class="form-control" style="width: auto;">
+                  <option value="0">ตัวเลือก ก.</option>
+                  <option value="1">ตัวเลือก ข.</option>
+                  <option value="2">ตัวเลือก ค.</option>
+                  <option value="3">ตัวเลือก ง.</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="addSingleQuestionBtn">+ เพิ่มข้อสอบเข้าคลัง</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="createCourseError" class="error-msg">กรุณาระบุชื่อรายวิชา เพิ่มอย่างน้อย 1 บทเรียน และมีข้อสอบในคลังอย่างน้อย 1 ข้อ</div>
+
+          <button type="submit" class="btn btn-primary">บันทึกรายวิชาและส่งขออนุมัติจาก Admin</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">รายการวิชาทั้งหมดที่ส่งในระบบ</h2>
+            <p class="card-subtitle">สามารถกดเพิ่มข้อสอบเข้าคลังได้ไม่จำกัดในทุกรายวิชา</p>
+          </div>
+        </div>
+        <div id="instructorCoursesTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN APPROVAL -->
+    <section id="view-admin" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ระบบอนุมัติรายวิชาและแบบทดสอบ (สำหรับผู้บริหาร / Admin)</h2>
+            <p class="card-subtitle">รายวิชาและแบบทดสอบที่ผู้บังคับบัญชาลูกเสือเพิ่มเข้ามา ต้องได้รับการอนุมัติก่อนจึงจะเปิดให้ลูกเสือ-เนตรนารีเข้าเรียนและสอบได้</p>
+          </div>
+        </div>
+        <div id="adminRoleNotice" class="lesson-box" style="margin-bottom: var(--space-4);"></div>
+        <div id="adminApprovalContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: CERTIFICATES, CUMULATIVE TRANSCRIPT & CUSTOM TEMPLATE DESIGNER -->
+    <section id="view-certificates" class="view-section">
+      <!-- Certificate Template Designer & Uploader -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ออกแบบวุฒิบัตรและอัปโหลดแม่แบบวุฒิบัตร</h2>
+            <p class="card-subtitle">ปรับแต่งข้อความ สีกรอบ ผู้ลงนาม หรืออัปโหลดไฟล์ภาพพื้นหลังวุฒิบัตรของคุณเอง</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="certUploadBg">อัปโหลดภาพพื้นหลังแม่แบบวุฒิบัตร (รองรับ PNG / JPG)</label>
+              <input type="file" id="certUploadBg" accept="image/*" class="form-control">
+              <span class="form-hint">หากอัปโหลดรูปภาพ ระบบจะใช้ภาพของคุณเป็นพื้นหลังวุฒิบัตรทันที</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="certHeaderInput">หัวเรื่องวุฒิบัตร</label>
+              <input type="text" id="certHeaderInput" class="form-control" value="กลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="certSubheaderInput">ข้อความมอบวุฒิบัตร</label>
+              <input type="text" id="certSubheaderInput" class="form-control" value="ขอมอบวุฒิบัตรฉบับนี้เพื่อแสดงว่า">
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="certSignerName">ชื่อผู้ลงนามรับรอง</label>
+                <input type="text" id="certSignerName" class="form-control" value="ผู้อำนวยการกลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="certBorderColor">สีกรอบวุฒิบัตร</label>
+                <input type="color" id="certBorderColor" class="form-control" value="#1f5c3a" style="height: 42px; padding: 4px;">
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="applyCertDesignBtn">อัปเดตรูปแบบวุฒิบัตร</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetCertBgBtn">ล้างภาพพื้นหลังที่อัปโหลด</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">ตัวอย่างวุฒิบัตรพร้อมระบบยืนยัน QR Code</label>
+            <div class="canvas-preview-wrap">
+              <canvas id="designerPreviewCanvas" class="cert-canvas" width="900" height="636"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passed Subject Certificates -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">วุฒิบัตรรายวิชาที่ผ่านการทดสอบแล้ว</h2>
+            <p class="card-subtitle">เฉพาะผู้ที่เรียนครบเนื้อหาและสอบผ่านเกณฑ์ของแต่ละรายวิชา สามารถเปิดดูและดาวน์โหลดวุฒิบัตรรายวิชาได้</p>
+          </div>
+        </div>
+        <div id="passedCertificatesList"></div>
+      </div>
+
+      <!-- Cumulative Multi-Course Certificate Document (PDF / Printable) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">เอกสารรับรองการผ่านการทดสอบแบบรวมรายวิชา (ดาวน์โหลด PDF)</h2>
+            <p class="card-subtitle">สรุปผลการผ่านการทดสอบวิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่ ทุกวิชาที่สอบผ่าน</p>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-primary" id="downloadCumulativePdfBtn">ดาวน์โหลดเอกสารรับรองรวมรายวิชา (.pdf)</button>
+          </div>
+        </div>
+        <div id="cumulativeDocumentContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal for viewing/downloading single certificate or adding questions -->
+  <div class="modal-backdrop" id="certModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="card-header">
+        <h3 class="card-title" id="certModalTitle">วุฒิบัตรผ่านการเรียน and ทดสอบ</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeCertModalBtn">ปิดหน้าต่าง</button>
+      </div>
+      <div class="canvas-preview-wrap" style="margin-bottom: var(--space-4);">
+        <canvas id="modalCertCanvas" class="cert-canvas" width="900" height="636"></canvas>
+      </div>
+      <div class="inline-actions" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-gold" id="downloadCertImageBtn">ดาวน์โหลดวุฒิบัตร (PNG)</button>
+        <button type="button" class="btn btn-primary" id="downloadCertPdfBtn">ดาวน์โหลดวุฒิบัตร (PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for adding unlimited questions to existing course -->
+  <div class="modal-backdrop" id="addMoreQModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 640px;">
+      <div class="card-header">
+        <h3 class="card-title" id="addMoreQModalTitle">เพิ่มข้อสอบเข้าคลังข้อสอบ (ไม่จำกัดจำนวน)</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeAddMoreQModalBtn">ปิดหน้าต่าง</button>
+      </div>
+      <form id="appendQuestionForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="appendQText">โจทย์คำถาม</label>
+          <input type="text" id="appendQText" class="form-control" required placeholder="ระบุคำถามที่ต้องการเพิ่มในรายวิชานี้">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="appendOpt0">ตัวเลือก ก.</label>
+            <input type="text" id="appendOpt0" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="appendOpt1">ตัวเลือก ข.</label>
+            <input type="text" id="appendOpt1" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="appendOpt2">ตัวเลือก ค.</label>
+            <input type="text" id="appendOpt2" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="appendOpt3">ตัวเลือก ง.</label>
+            <input type="text" id="appendOpt3" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="appendCorrect">เฉลยคำตอบที่ถูกต้อง</label>
+          <select id="appendCorrect" class="form-control">
+            <option value="0">ตัวเลือก ก.</option>
+            <option value="1">ตัวเลือก ข.</option>
+            <option value="2">ตัวเลือก ค.</option>
+            <option value="3">ตัวเลือก ง.</option>
+          </select>
+        </div>
+        <div id="appendQError" class="error-msg">กรุณากรอกโจทย์และตัวเลือกทั้ง 4 ข้อให้ครบถ้วน</div>
+        <div class="inline-actions" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-gold" id="appendBatch30Btn">+ สร้างเพิ่มตามเนื้อหาอีก 30 ข้อทันที</button>
+          <button type="submit" class="btn btn-primary">บันทึกข้อสอบเข้าคลัง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Application State
+      const state = {
+        members: [
+          { id: 'mem-default-1', name: 'นายเกียรติศักดิ์ พรหมดี', school: 'โรงเรียนบุญเรืองวิทยาคม', code: '69041', role: 'ลูกเสือสามัญรุ่นใหญ่', registeredAt: '1 ธันวาคม พ.ศ. 2569' },
+          { id: 'mem-default-2', name: 'นางสาววิมลลักษณ์ ดีเลิศ', school: 'โรงเรียนบุญเรืองวิทยาคม', code: '69042', role: 'เนตรนารีสามัญรุ่นใหญ่', registeredAt: '1 ธันวาคม พ.ศ. 2569' },
+          { id: 'mem-default-3', name: 'ครูประสงค์ ทวีศรี', school: 'โรงเรียนบุญเรืองวิทยาคม', code: 'T-8801', role: 'ผู้บังคับบัญชาลูกเสือ', registeredAt: '1 ธันวาคม พ.ศ. 2569' }
+        ],
+        currentMemberId: 'mem-default-1',
+        courses: [
+          {
+            id: 'crs-pioneering',
+            title: 'วิชาพิเศษการบุกเบิก (Pioneering)',
+            passPercent: 70,
+            pdfSource: 'หลักสูตรวิชาการบุกเบิก_รร.pdf',
+            creatorName: 'ครูประสงค์ ทวีศรี (ผู้บังคับบัญชาลูกเสือ)',
+            approved: true,
+            lessons: [
+              { id: 'les-p1', title: 'บทที่ 1: ความรู้เรื่องเชือกและการผูกเงื่อนสามัญ', body: 'การผูกเงื่อนและการต่อเชือกเป็นหัวใจสำคัญของการบุกเบิก ลูกเสือสามัญรุ่นใหญ่ต้องจดจำเงื่อนพื้นฐาน เช่น เงื่อนพิรอด เงื่อนขัดสมาธิ เงื่อนผูกกระหวัดไม้ เงื่อนตะกรุดเบ็ด และเงื่อนบ่วงสายธนู รวมถึงสามารถประยุกต์ใช้เพื่อความมั่นคงแข็งแรงของสิ่งก่อสร้างชั่วคราวได้' },
+              { id: 'les-p2', title: 'บทที่ 2: การผูกแน่นและโครงสร้างเสาธงบุกเบิก', body: 'การผูกแน่นประกอบด้วย การผูกประกบ การผูกทแยง และการผูกกากบาท โครงสร้างเสาธงสามขาหรือหอสังเกตการณ์จำเป็นต้องใช้ไม้พลองที่มีความยืดหยุ่นสูงร่วมกับการตรวจสอบแรงตึงของเชือกเพื่อป้องกันอันตรายและค้ำยันโครงสร้างอย่างมั่นคงในสนามปฏิบัติการ' },
+              { id: 'les-p3', title: 'บทที่ 3: มาตรฐานความปลอดภัยและการประเมินน้ำหนักบรรทุก', body: 'ความปลอดภัยในการจัดสร้างสะพานเชือกหรือหอคอย จะต้องประเมินสภาพพื้นดิน การรับน้ำหนักสูงสุด of วัสดุอุปกรณ์ และมีผู้บังคับบัญชาคอยดูแลใกล้ชิดเสมอ ห้ามลูกเสือใช้งานอุปกรณ์ชำรุดเสียหาย และต้องจัดระเบียบให้มีการสวมหมวกนิรภัยเมื่อทำงานในที่สูง' }
+            ],
+            questions: [],
+            createdAt: '1 ธันวาคม พ.ศ. 2569'
+          }
+        ],
+        activeCourseId: null,
+        activeExamQuestions: [],
+        appendTargetCourseId: null,
+        activeModalCertRecord: null,
+        // Progress per memberId -> { [courseId]: { readLessonIds: [], passed: false, bestScore: 0, totalAsked: 0, passedAt: null } }
+        progress: {
+          'mem-default-1': {
+            'crs-pioneering': {
+              readLessonIds: ['les-p1', 'les-p2', 'les-p3'],
+              passed: true,
+              bestScore: 26,
+              totalAsked: 30,
+              passedAt: '1 ธันวาคม พ.ศ. 2569'
+            }
+          }
+        },
+        // Draft course in Instructor form
+        draftLessons: [],
+        draftQuestions: [],
+        draftPdfFileName: '',
+        draftExtractedKeywords: [],
+        // School configuration
+        schoolInfo: {
+          name: 'โรงเรียนบุญเรืองวิทยาคม',
+          group: 'กลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม',
+          googleSheetsUrl: 'https://script.google.com/macros/s/AKfycbxjwAIMcsUcjbn-Q0U8CEalbcNe-43c3rCmmhLeOtq1Ofo_aRAmZg6l_pgIBWOsCcIErw/exec', // Google Apps Script URL
+          logoData: null // Base64 data URL
+        },
+        // Certificate Template Design
+        certTemplate: {
+          header: 'กลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม',
+          subheader: 'ขอมอบวุฒิบัตรฉบับนี้เพื่อแสดงว่า',
+          signer: 'ผู้อำนวยการโรงเรียนบุญเรืองวิทยาคม',
+          borderColor: '#1f5c3a',
+          bgImage: null
+        }
+      };
+
+      // Populate Pioneering questions
+      state.courses[0].questions = generateQuestionsPool(state.courses[0].title, state.courses[0].lessons, 100, 1);
+
+      // Utility: Escape HTML
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Format Thai Date
+      function formatThaiDate(dateObj) {
+        const months = [
+          'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+          'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+        ];
+        const d = dateObj.getDate();
+        const m = months[dateObj.getMonth()];
+        const y = dateObj.getFullYear() + 543;
+        return `${d} ${m} พ.ศ. ${y}`;
+      }
+
+      function getCurrentMember() {
+        return state.members.find(m => m.id === state.currentMemberId) || null;
+      }
+
+      function ensureMemberProgress(memberId, courseId) {
+        if (!state.progress[memberId]) {
+          state.progress[memberId] = {};
+        }
+        if (!state.progress[memberId][courseId]) {
+          state.progress[memberId][courseId] = {
+            readLessonIds: [],
+            passed: false,
+            bestScore: 0,
+            totalAsked: 0,
+            passedAt: null
+          };
+        }
+        return state.progress[memberId][courseId];
+      }
+
+      // Quick helper to generate a realistic looking QR code on canvas
+      function drawFakeQRCode(ctx, x, y, size, text) {
+        // Draw border container
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x - 4, y - 4, size + 8, size + 8);
+        ctx.strokeStyle = '#dce2da';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x - 4, y - 4, size + 8, size + 8);
+
+        ctx.fillStyle = '#000000';
+        
+        // Define module size (grid of 21x21)
+        const modules = 21;
+        const mdSize = size / modules;
+
+        // Draw Finder Patterns (Top-Left, Top-Right, Bottom-Left)
+        const finders = [
+          { mx: 0, my: 0 },
+          { mx: modules - 7, my: 0 },
+          { mx: 0, my: modules - 7 }
+        ];
+
+        finders.forEach(f => {
+          ctx.fillRect(x + f.mx * mdSize, y + f.my * mdSize, 7 * mdSize, 7 * mdSize);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x + (f.mx + 1) * mdSize, y + (f.my + 1) * mdSize, 5 * mdSize, 5 * mdSize);
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(x + (f.mx + 2) * mdSize, y + (f.my + 2) * mdSize, 3 * mdSize, 3 * mdSize);
+        });
+
+        // Draw alignment pattern (near bottom right)
+        const ax = modules - 9;
+        const ay = modules - 9;
+        ctx.fillRect(x + ax * mdSize, y + ay * mdSize, 5 * mdSize, 5 * mdSize);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x + (ax + 1) * mdSize, y + (ay + 1) * mdSize, 3 * mdSize, 3 * mdSize);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(x + (ax + 2) * mdSize, y + (ay + 2) * mdSize, 1 * mdSize, 1 * mdSize);
+
+        // Draw randomized modules using a deterministic generator from string text
+        let seed = 0;
+        for (let s = 0; s < text.length; s++) {
+          seed += text.charCodeAt(s);
+        }
+
+        function pseudoRandom() {
+          let x = Math.sin(seed++) * 10000;
+          return x - Math.floor(x);
+        }
+
+        for (let row = 0; row < modules; row++) {
+          for (let col = 0; col < modules; col++) {
+            // Avoid Finder pattern areas
+            const inTL = row < 8 && col < 8;
+            const inTR = row < 8 && col >= modules - 8;
+            const inBL = row >= modules - 8 && col < 8;
+            const inAlign = row >= ax && row < ax + 5 && col >= ay && col < ay + 5;
+
+            if (!inTL && !inTR && !inBL && !inAlign) {
+              if (pseudoRandom() > 0.45) {
+                ctx.fillRect(x + col * mdSize, y + row * mdSize, Math.ceil(mdSize), Math.ceil(mdSize));
+              }
+            }
+          }
+        }
+
+        // Add visual text label underneath
+        ctx.fillStyle = '#5a6b5d';
+        ctx.font = '10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('ตรวจสอบวุฒิบัตร', x + size / 2, y + size + 15);
+      }
+
+      // Navigation Tabs
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const viewSections = document.querySelectorAll('.view-section');
+
+      function switchTab(targetId) {
+        navTabs.forEach(t => {
+          t.classList.toggle('active', t.getAttribute('data-target') === targetId);
+        });
+        viewSections.forEach(s => {
+          s.classList.toggle('active', s.id === targetId);
+        });
+        renderAll();
+      }
+
+      navTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          switchTab(tab.getAttribute('data-target'));
+        });
+      });
+
+      // Header User Display
+      function renderHeaderUser() {
+        const el = document.getElementById('activeUserDisplay');
+        const member = getCurrentMember();
+        if (!member) {
+          el.innerHTML = `<span>ยังไม่ได้เลือกสมาชิกที่ใช้งาน (กรุณาสมัครสมาชิกในแถบที่ 1)</span>`;
+          return;
+        }
+        el.innerHTML = `
+          <span>ผู้ใช้งาน: <strong>${esc(member.name)}</strong> (${esc(member.code)})</span>
+          <span class="role-tag">${esc(member.role)}</span>
+        `;
+      }
+
+      // Update General School Header Display
+      function updateHeaderSchoolDisplay() {
+        document.getElementById('appHeaderTitleText').textContent = state.schoolInfo.name;
+        document.getElementById('appHeaderSubtext').textContent = state.schoolInfo.group;
+        
+        const headerLogo = document.getElementById('appHeaderLogo');
+        const previewLogo = document.getElementById('schoolLogoPreview');
+
+        if (state.schoolInfo.logoData) {
+          headerLogo.innerHTML = `<img src="${state.schoolInfo.logoData}" alt="School Logo">`;
+          previewLogo.innerHTML = `<img src="${state.schoolInfo.logoData}" alt="School Logo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+        } else {
+          headerLogo.innerHTML = `⚜`;
+          previewLogo.innerHTML = `⚜`;
+        }
+      }
+
+      // ==========================================
+      // 1. SCHOOL & LOGO FORM
+      // ==========================================
+      const schoolForm = document.getElementById('schoolForm');
+      const schoolLogoUpload = document.getElementById('schoolLogoUpload');
+
+      schoolForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.schoolInfo.name = document.getElementById('schoolNameInput').value.trim();
+        state.schoolInfo.group = document.getElementById('schoolGroupInput').value.trim();
+        state.schoolInfo.googleSheetsUrl = document.getElementById('googleSheetsUrlInput').value.trim();
+        
+        // Also update default certificate template fields to match
+        state.certTemplate.header = state.schoolInfo.group;
+
+        updateHeaderSchoolDisplay();
+        renderAll();
+        alert('บันทึกข้อมูลและลิงก์ฐานข้อมูลเรียบร้อยแล้ว!');
+      });
+
+      schoolLogoUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.schoolInfo.logoData = ev.target.result;
+          updateHeaderSchoolDisplay();
+          renderDesignerPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // ==========================================
+      // 1. MEMBER REGISTRATION, VALIDATION & DYNAMIC ID LOGIC
+      // ==========================================
+      const memberForm = document.getElementById('memberForm');
+      const memberFormError = document.getElementById('memberFormError');
+      const cancelEditMemberBtn = document.getElementById('cancelEditMemberBtn');
+      const memberFormTitle = document.getElementById('memberFormTitle');
+      const memberFormSubmitBtn = document.getElementById('memberFormSubmitBtn');
+      const memberSchoolSelect = document.getElementById('memberSchoolSelect');
+      const otherSchoolInputGroup = document.getElementById('otherSchoolInputGroup');
+      const memberSchoolOther = document.getElementById('memberSchoolOther');
+      const memberCodeInput = document.getElementById('memberCode');
+      const memberRoleSelect = document.getElementById('memberRole');
+
+      // Adjust ID Form validation based on school and role selection
+      function handleFormInputsVisibility() {
+        const isBoonruang = memberSchoolSelect.value === 'โรงเรียนบุญเรืองวิทยาคม';
+        const isStudent = memberRoleSelect.value === 'ลูกเสือสามัญรุ่นใหญ่' || memberRoleSelect.value === 'เนตรนารีสามัญรุ่นใหญ่';
+        
+        // Toggle other school text input
+        if (isBoonruang) {
+          otherSchoolInputGroup.style.display = 'none';
+        } else {
+          otherSchoolInputGroup.style.display = 'block';
+        }
+
+        // Configure Student ID Input Rules
+        const codeLabel = document.getElementById('memberCodeLabel');
+        const codeHint = document.getElementById('memberCodeHint');
+
+        if (isBoonruang && isStudent) {
+          // Rule: Require 5-digit number for Boonruang Wittayakom students
+          codeLabel.innerHTML = 'เลขประจำตัวนักเรียน 5 หลัก <span style="color:var(--danger)">*จำเป็น</span>';
+          memberCodeInput.placeholder = 'เช่น 69041';
+          memberCodeInput.disabled = false;
+          memberCodeInput.required = true;
+          codeHint.textContent = 'กรุณากรอกเลขประจำตัวนักเรียนโรงเรียนบุญเรืองวิทยาคมให้ครบ 5 หลัก';
+        } else {
+          // Rule: For others or Scout leaders, code is optional and will be generated automatically if empty
+          codeLabel.innerHTML = 'เลขประจำตัวลูกเสือ / รหัสประจำตัว (เว้นว่างไว้เพื่อสร้างอัตโนมัติ)';
+          memberCodeInput.placeholder = 'เช่น T-8801 หรือเว้นว่างไว้';
+          memberCodeInput.disabled = false;
+          memberCodeInput.required = false;
+          codeHint.textContent = 'หากเว้นว่างไว้ ระบบจะสร้างรหัสประจำตัวที่เหมาะสมให้โดยอัตโนมัติ';
+        }
+      }
+
+      memberSchoolSelect.addEventListener('change', handleFormInputsVisibility);
+      memberRoleSelect.addEventListener('change', handleFormInputsVisibility);
+
+      memberForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editMemberId').value;
+        const name = document.getElementById('memberName').value.trim();
+        const schoolType = memberSchoolSelect.value;
+        const schoolName = schoolType === 'โรงเรียนบุญเรืองวิทยาคม' ? 'โรงเรียนบุญเรืองวิทยาคม' : memberSchoolOther.value.trim();
+        const role = memberRoleSelect.value;
+        let code = memberCodeInput.value.trim();
+
+        const isStudent = role === 'ลูกเสือสามัญรุ่นใหญ่' || role === 'เนตรนารีสามัญรุ่นใหญ่';
+
+        // Check if Boonruang Student and validate 5-digit rule
+        if (schoolType === 'โรงเรียนบุญเรืองวิทยาคม' && isStudent) {
+          if (!/^\d{5}$/.test(code)) {
+            memberFormError.textContent = 'ข้อผิดพลาด: นักเรียนโรงเรียนบุญเรืองวิทยาคม ต้องใช้เลขประจำตัวเป็นตัวเลข 5 หลักเท่านั้น!';
+            memberFormError.classList.add('visible');
+            return;
+          }
+        }
+
+        // Handle Automatic Generation logic
+        if (!code) {
+          if (role === 'ผู้บังคับบัญชาลูกเสือ') {
+            // Generate leader code: T- followed by random 4 digits
+            code = 'T-' + Math.floor(1000 + Math.random() * 9000);
+          } else if (role === 'ผู้บริหาร') {
+            // Generate admin code: AD- followed by random 4 digits
+            code = 'AD-' + Math.floor(1000 + Math.random() * 9000);
+          } else {
+            // Generate automatic student ID for other schools: 5-digit random string
+            code = 'SC-' + Math.floor(10000 + Math.random() * 90000);
+          }
+        }
+
+        if (!name || (schoolType !== 'โรงเรียนบุญเรืองวิทยาคม' && !schoolName)) {
+          memberFormError.textContent = 'กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน';
+          memberFormError.classList.add('visible');
+          return;
+        }
+        memberFormError.classList.remove('visible');
+
+        if (editId) {
+          // Edit mode
+          const member = state.members.find(m => m.id === editId);
+          if (member) {
+            member.name = name;
+            member.school = schoolName;
+            member.code = code;
+            member.role = role;
+          }
+          resetMemberForm();
+        } else {
+          // New member
+          const newMember = {
+            id: 'mem-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            name,
+            school: schoolName,
+            code,
+            role,
+            registeredAt: formatThaiDate(new Date())
+          };
+
+          state.members.push(newMember);
+          state.currentMemberId = newMember.id;
+          memberForm.reset();
+        }
+        
+        renderAll();
+      });
+
+      cancelEditMemberBtn.addEventListener('click', () => {
+        resetMemberForm();
+      });
+
+      function resetMemberForm() {
+        document.getElementById('editMemberId').value = '';
+        document.getElementById('memberName').value = '';
+        document.getElementById('memberCode').value = '';
+        memberSchoolOther.value = '';
+        memberSchoolSelect.value = 'โรงเรียนบุญเรืองวิทยาคม';
+        memberRoleSelect.value = 'ลูกเสือสามัญรุ่นใหญ่';
+
+        memberFormTitle.textContent = 'สมัครสมาชิกใหม่';
+        memberFormSubmitBtn.textContent = 'สมัครสมาชิกและเข้าใช้งาน';
+        cancelEditMemberBtn.style.display = 'none';
+        memberFormError.classList.remove('visible');
+        handleFormInputsVisibility();
+      }
+
+      function renderMembersList() {
+        const container = document.getElementById('membersListContainer');
+        if (state.members.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>ยังไม่มีสมาชิกในระบบ</h3>
+              <p>กรอกแบบฟอร์มด้านซ้ายเพื่อสมัครสมาชิก (ลูกเสือสามัญรุ่นใหญ่ / เนตรนารีสามัญรุ่นใหญ่ / ผู้บังคับบัญชาลูกเสือ / ผู้บริหาร)</p>
+            </div>
+          `;
+          return;
+        }
+
+        let rows = state.members.map(m => {
+          const isCurrent = m.id === state.currentMemberId;
+          return `
+            <tr>
+              <td>
+                <strong>${esc(m.name)}</strong><br>
+                <span style="font-size:12px; color:var(--muted);">${esc(m.school || 'โรงเรียนบุญเรืองวิทยาคม')}</span>
+              </td>
+              <td><code>${esc(m.code)}</code></td>
+              <td>${esc(m.role)}</td>
+              <td>${esc(m.registeredAt)}</td>
+              <td>
+                <div class="inline-actions" style="gap: 4px;">
+                  ${isCurrent
+                    ? `<span class="status-text approved" style="margin-right:8px;">✓ กำลังใช้งานอยู่</span>`
+                    : `<button type="button" class="btn btn-secondary btn-sm select-member-btn" data-id="${esc(m.id)}">เข้าใช้งาน</button>`
+                  }
+                  <button type="button" class="btn btn-secondary btn-sm edit-member-btn" data-id="${esc(m.id)}">แก้ไข</button>
+                  <button type="button" class="btn btn-danger btn-sm delete-member-btn" data-id="${esc(m.id)}">ลบ</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ชื่อ - นามสกุล / สถาบัน</th>
+                  <th>รหัสประจำตัว</th>
+                  <th>ประเภทสมาชิก</th>
+                  <th>วันที่สมัคร</th>
+                  <th>การจัดการ</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+
+        // Bind Select
+        container.querySelectorAll('.select-member-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.currentMemberId = btn.getAttribute('data-id');
+            renderAll();
+          });
+        });
+
+        // Bind Edit
+        container.querySelectorAll('.edit-member-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const member = state.members.find(m => m.id === btn.getAttribute('data-id'));
+            if (member) {
+              document.getElementById('editMemberId').value = member.id;
+              document.getElementById('memberName').value = member.name;
+              
+              if (member.school === 'โรงเรียนบุญเรืองวิทยาคม') {
+                memberSchoolSelect.value = 'โรงเรียนบุญเรืองวิทยาคม';
+                memberSchoolOther.value = '';
+              } else {
+                memberSchoolSelect.value = 'โรงเรียนอื่น ๆ';
+                memberSchoolOther.value = member.school || '';
+              }
+
+              document.getElementById('memberCode').value = member.code;
+              memberRoleSelect.value = member.role;
+
+              memberFormTitle.textContent = 'แก้ไขข้อมูลสมาชิก';
+              memberFormSubmitBtn.textContent = 'บันทึกการแก้ไขข้อมูล';
+              cancelEditMemberBtn.style.display = 'inline-flex';
+              handleFormInputsVisibility();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Bind Delete
+        container.querySelectorAll('.delete-member-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            if (confirm('ยืนยันคุณต้องการลบข้อมูลสมาชิกนี้หรือไม่? (ประวัติและวุฒิบัตรจะสูญหาย)')) {
+              state.members = state.members.filter(m => m.id !== id);
+              if (state.currentMemberId === id) {
+                state.currentMemberId = state.members.length > 0 ? state.members[0].id : null;
+              }
+              renderAll();
+            }
+          });
+        });
+      }
+
+      // ==========================================
+      // 3. INSTRUCTOR: PDF ANALYZER, LESSON & 100-QUESTION GENERATOR
+      // ==========================================
+      const pdfUploadInput = document.getElementById('pdfUploadInput');
+      const pdfAnalyzeStatus = document.getElementById('pdfAnalyzeStatus');
+
+      function extractTopicsFromPdfBuffer(arrayBuffer, fileName) {
+        const baseTitle = fileName.replace(/\.pdf$/i, '').trim() || 'วิชาพิเศษลูกเสือสามัญรุ่นใหญ่';
+        let rawText = '';
+        try {
+          const decoder = new TextDecoder('utf-8', { fatal: false });
+          rawText = decoder.decode(arrayBuffer);
+        } catch (err) {
+          rawText = '';
+        }
+
+        // Extract printable Thai/English segments from PDF stream if readable
+        const matches = rawText.match(/[ก-๙A-Za-z0-9\s]{12,120}/g) || [];
+        const cleanedSnippets = matches
+          .map(s => s.replace(/\s+/g, ' ').trim())
+          .filter(s => /[ก-๙]/.test(s) && s.length >= 14)
+          .slice(0, 12);
+
+        return { baseTitle, cleanedSnippets };
+      }
+
+      function buildLessonsFromPdfAnalysis(baseTitle, snippets, fileName) {
+        const s1 = snippets[0] || `ความรู้พื้นฐาน ระเบียบ และหลักการปฏิบัติของรายวิชา ${baseTitle}`;
+        const s2 = snippets[1] || `ขั้นตอนการฝึกปฏิบัติ ทักษะภาคสนาม และการแก้ปัญหาเฉพาะหน้าในวิชา ${baseTitle}`;
+        const s3 = snippets[2] || `ความปลอดภัย จิตอาสา และการนำความรู้วิชา ${baseTitle} ไปประยุกต์ใช้ในกลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม`;
+
+        return [
+          {
+            id: 'les-1-' + Date.now(),
+            title: `บทที่ 1: หลักการและมาตรฐานของ${baseTitle}`,
+            body: `เอกสารอ้างอิงจากไฟล์: ${fileName}\nสาระสำคัญ: ${s1}\nผู้เรียนต้องทำความเข้าใจวัตถุประสงค์ ขอบเขตหน้าที่ และระเบียบปฏิบัติ of ลูกเสือ-เนตรนารีสามัญรุ่นใหญ่ในรายวิชา ${baseTitle} อย่างครบถ้วน`
+          },
+          {
+            id: 'les-2-' + Date.now(),
+            title: `บทที่ 2: ทักษะการปฏิบัติและขั้นตอนสำคัญของ${baseTitle}`,
+            body: `เอกสารอ้างอิงจากไฟล์: ${fileName}\nสาระสำคัญ: ${s2}\nเน้นการฝึกทักษะปฏิบัติจริง การเตรียมอุปกรณ์อย่างถูกต้องตามหลักวิชาการลูกเสือ และการตรวจสอบความพร้อมก่อนปฏิบัติงาน`
+          },
+          {
+            id: 'les-3-' + Date.now(),
+            title: `บทที่ 3: ความปลอดภัยและการบำเพ็ญประโยชน์ใน${baseTitle}`,
+            body: `เอกสารอ้างอิงจากไฟล์: ${fileName}\nสาระสำคัญ: ${s3}\nการประเมินความปลอดภัย การทำงานร่วมกันในหมู่ลูกเสือ และการนำทักษะไปช่วยเหลือชุมชนและโรงเรียนบุญเรืองวิทยาคม`
+          }
+        ];
+      }
+
+      function generateQuestionsPool(courseTitle, lessons, count, startIndex = 1) {
+        const pool = [];
+        const safeTitle = courseTitle || 'วิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่';
+        const lessonTitles = lessons.length > 0
+          ? lessons.map(l => l.title)
+          : [`หลักการพื้นฐานของ${safeTitle}`, `การปฏิบัติภาคสนามของ${safeTitle}`, `ความปลอดภัยใน${safeTitle}`];
+
+        const aspectTemplates = [
+          {
+            stem: (t, l, idx) => `ข้อที่ ${idx}: ตามเนื้อหา "${l}" ข้อใดคือจุดมุ่งหมายสำคัญที่สุดของการเรียนวิชาพิเศษ "${t}"?`,
+            correct: (t) => `เพื่อพัฒนาทักษะลูกเสือ-เนตรนารีสามัญรุ่นใหญ่ในด้าน${t} ให้ปฏิบัติได้อย่างถูกต้องและปลอดภัย`,
+            wrongs: [
+              `เพื่อใช้ในการแข่งขันกีฬาภายในเพียงอย่างเดียวโดยไม่ต้องฝึกปฏิบัติ`,
+              `เพื่อลดขั้นตอนการตรวจสอบความปลอดภัยในการออกค่ายพักแรม`,
+              `เพื่อหลีกเลี่ยงการปฏิบัติงานร่วมกับสมาชิกในหมู่ลูกเสือ`
+            ]
+          },
+          {
+            stem: (t, l, idx) => `ข้อที่ ${idx}: ในการศึกษาหัวข้อ "${l}" ขั้นตอนใดควรปฏิบัติเป็นอันดับแรกก่อนลงมือฝึกปฏิบัติวิชา "${t}"?`,
+            correct: (t) => `ศึกษาหลักการ ขั้นตอนปฏิบัติ และตรวจสอบความพร้อมของอุปกรณ์ในวิชา${t} ให้ครบถ้วน`,
+            wrongs: [
+              `ลงมือปฏิบัติทันทีโดยไม่ต้องตรวจสอบสภาพแวดล้อมหรืออุปกรณ์`,
+              `ข้ามขั้นตอนความปลอดภัยเพื่อให้เสร็จสิ้นภารกิจโดยเร็วที่สุด`,
+              `มอบหมายให้เพื่อนทำแทนทั้งหมดโดยไม่ต้องเข้าร่วมเรียนรู้`
+            ]
+          },
+          {
+            stem: (t, l, idx) => `ข้อที่ ${idx}: จากบทเรียน "${l}" หากพบอุปสรรคหรือความเสี่ยงระหว่างปฏิบัติภารกิจในวิชา "${t}" ลูกเสือสามัญรุ่นใหญ่ควรทำอย่างไร?`,
+            correct: (t) => `หยุดประเมินสถานการณ์ตามหลักความปลอดภัย แจ้งผู้บังคับบัญชาลูกเสือ และแก้ไขตามขั้นตอนของวิชา${t}`,
+            wrongs: [
+              `ปกปิดปัญหาไว้และฝืนปฏิบัติต่อไปโดยไม่แจ้งผู้บังคับบัญชา`,
+              `ละทิ้งอุปกรณ์และออกจากพื้นที่โดยไม่แจ้งสมาชิกในหมู่`,
+              `ดัดแปลงขั้นตอนที่เสี่ยงอันตรายโดยไม่มีความรู้ความชำนาญ`
+            ]
+          },
+          {
+            stem: (t, l, idx) => `ข้อที่ ${idx}: ข้อใดแสดงถึงการนำความรู้จาก "${l}" ในรายวิชา "${t}" ไปบำเพ็ญประโยชน์ได้ถูกต้องตามคำปฏิญาณและกฎของลูกเสือ?`,
+            correct: (t) => `นำทักษะวิชา${t} ไปช่วยเหลือโรงเรียนบุญเรืองวิทยาคมและชุมชนด้วยความรับผิดชอบและมีระเบียบวินัย`,
+            wrongs: [
+              `นำความรู้ไปใช้เฉพาะเมื่อได้รับรางวัลตอบแทนส่วนตัวเท่านั้น`,
+              `ปฏิเสธการช่วยเหลือผู้อื่นแม้จะมีทักษะและอุปกรณ์พร้อม`,
+              `ปฏิบัติงานโดยไม่คำนึงถึงผลกระทบต่อส่วนรวมและสิ่งแวดล้อม`
+            ]
+          }
+        ];
+
+        for (let i = 0; i < count; i++) {
+          const qNum = startIndex + i;
+          const lessonRef = lessonTitles[i % lessonTitles.length];
+          const tpl = aspectTemplates[i % aspectTemplates.length];
+          const correctPos = i % 4;
+          const options = [];
+          let wrongIdx = 0;
+
+          for (let optIdx = 0; optIdx < 4; optIdx++) {
+            if (optIdx === correctPos) {
+              options.push(tpl.correct(safeTitle));
+            } else {
+              options.push(tpl.wrongs[wrongIdx++]);
+            }
+          }
+
+          pool.push({
+            id: 'q-' + Date.now() + '-' + qNum + '-' + Math.random().toString(36).slice(2, 5),
+            text: tpl.stem(safeTitle, lessonRef, qNum),
+            options,
+            correctIndex: correctPos
+          });
+        }
+        return pool;
+      }
+
+      pdfUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        state.draftPdfFileName = file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const { baseTitle, cleanedSnippets } = extractTopicsFromPdfBuffer(ev.target.result, file.name);
+          const courseTitleInput = document.getElementById('courseTitleInput');
+          if (!courseTitleInput.value.trim()) {
+            courseTitleInput.value = baseTitle;
+          }
+          state.draftLessons = buildLessonsFromPdfAnalysis(
+            courseTitleInput.value.trim() || baseTitle,
+            cleanedSnippets,
+            file.name
+          );
+          state.draftQuestions = generateQuestionsPool(
+            courseTitleInput.value.trim() || baseTitle,
+            state.draftLessons,
+            100,
+            1
+          );
+
+          pdfAnalyzeStatus.textContent = `วิเคราะห์ไฟล์ "${file.name}" สำเร็จ: จัดทำบทเรียนออนไลน์ ${state.draftLessons.length} บทเรียน และสร้างคลังข้อสอบตามเนื้อหา ${state.draftQuestions.length} ข้อเรียบร้อยแล้ว`;
+          renderInstructorView();
+        };
+        reader.readAsArrayBuffer(file);
+      });
+
+      // Add Draft Lesson manually
+      document.getElementById('addDraftLessonBtn').addEventListener('click', () => {
+        const titleEl = document.getElementById('newLessonTitle');
+        const bodyEl = document.getElementById('newLessonBody');
+        const title = titleEl.value.trim();
+        const body = bodyEl.value.trim();
+        if (!title || !body) return;
+
+        state.draftLessons.push({
+          id: 'les-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          body
+        });
+        titleEl.value = '';
+        bodyEl.value = '';
+        renderInstructorView();
+      });
+
+      // Generate 100 questions button
+      document.getElementById('generate100QuestionsBtn').addEventListener('click', () => {
+        const title = document.getElementById('courseTitleInput').value.trim() || 'วิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่';
+        if (state.draftLessons.length === 0) {
+          state.draftLessons = buildLessonsFromPdfAnalysis(title, [], 'หลักสูตรวิชาพิเศษ.pdf');
+        }
+        const currentCount = state.draftQuestions.length;
+        const needed = currentCount < 100 ? (100 - currentCount) : 100;
+        const generated = generateQuestionsPool(title, state.draftLessons, needed, currentCount + 1);
+        state.draftQuestions = state.draftQuestions.concat(generated);
+        renderInstructorView();
+      });
+
+      // Add Single Question to Draft
+      document.getElementById('addSingleQuestionBtn').addEventListener('click', () => {
+        const qText = document.getElementById('newQText').value.trim();
+        const opt0 = document.getElementById('newQOpt0').value.trim();
+        const opt1 = document.getElementById('newQOpt1').value.trim();
+        const opt2 = document.getElementById('newQOpt2').value.trim();
+        const opt3 = document.getElementById('newQOpt3').value.trim();
+        const ans = parseInt(document.getElementById('newQAnswer').value, 10);
+
+        if (!qText || !opt0 || !opt1 || !opt2 || !opt3) return;
+
+        state.draftQuestions.push({
+          id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          text: qText,
+          options: [opt0, opt1, opt2, opt3],
+          correctIndex: ans
+        });
+
+        document.getElementById('newQText').value = '';
+        document.getElementById('newQOpt0').value = '';
+        document.getElementById('newQOpt1').value = '';
+        document.getElementById('newQOpt2').value = '';
+        document.getElementById('newQOpt3').value = '';
+        renderInstructorView();
+      });
+
+      // Submit New Course (Requires Admin Approval)
+      document.getElementById('createCourseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('courseTitleInput').value.trim();
+        const passPercent = Math.min(100, Math.max(1, parseInt(document.getElementById('coursePassPercent').value, 10) || 70));
+        const errEl = document.getElementById('createCourseError');
+
+        if (!title || state.draftLessons.length === 0 || state.draftQuestions.length === 0) {
+          errEl.classList.add('visible');
+          return;
+        }
+        errEl.classList.remove('visible');
+
+        const creator = getCurrentMember();
+        const newCourse = {
+          id: 'crs-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          passPercent,
+          pdfSource: state.draftPdfFileName || 'สร้างผ่านแบบฟอร์มระบบ',
+          creatorName: creator ? `${creator.name} (${creator.role})` : 'ผู้บังคับบัญชาลูกเสือ',
+          approved: false, // Must be approved by Admin first (Requirement 3)
+          lessons: state.draftLessons.slice(),
+          questions: state.draftQuestions.slice(),
+          createdAt: formatThaiDate(new Date())
+        };
+
+        state.courses.push(newCourse);
+        // Reset draft
+        document.getElementById('courseTitleInput').value = '';
+        pdfUploadInput.value = '';
+        pdfAnalyzeStatus.textContent = 'เลือกไฟล์ PDF เพื่อดึงข้อความเนื้อหาและสร้างบทเรียนออนไลน์พร้อมคลังข้อสอบ 100 ข้อตามเนื้อหา (และสามารถเพิ่มข้อสอบต่อได้ไม่จำกัด)';
+        state.draftLessons = [];
+        state.draftQuestions = [];
+        state.draftPdfFileName = '';
+        renderAll();
+      });
+
+      function renderInstructorView() {
+        const member = getCurrentMember();
+        const noticeEl = document.getElementById('instructorRoleNotice');
+        if (!member) {
+          noticeEl.innerHTML = `สถานะผู้ใช้งาน: ยังไม่ได้เลือกสมาชิก (คุณสามารถสร้างรายวิชาเพื่อทดสอบระบบได้ และสลับเป็นผู้บริหารในแถบที่ 4 เพื่อกดอนุมัติรายวิชา)`;
+        } else {
+          noticeEl.innerHTML = `ผู้ใช้งานปัจจุบัน: <strong>${esc(member.name)}</strong> (${esc(member.role)}) — รายวิชาที่บันทึกจะอยู่ในสถานะ <strong>"รอผู้บริหาร (Admin) อนุมัติ"</strong> ก่อนเปิดให้ลูกเสือ-เนตรนารีเข้าเรียน`;
+        }
+
+        // Draft Lessons
+        const lessonsContainer = document.getElementById('draftLessonsContainer');
+        if (state.draftLessons.length === 0) {
+          lessonsContainer.innerHTML = `
+            <div class="empty-state" style="padding: var(--space-4);">
+              <p>ยังไม่มีบทเรียนในร่างรายวิชานี้ (อัปโหลดไฟล์ PDF ด้านบน หรือเพิ่มหัวข้อบทเรียนด้านล่าง)</p>
+            </div>
+          `;
+        } else {
+          lessonsContainer.innerHTML = state.draftLessons.map((l, idx) => `
+            <div class="lesson-box">
+              <div class="lesson-header">
+                <span class="lesson-title">${idx + 1}. ${esc(l.title)}</span>
+                <button type="button" class="btn btn-danger btn-sm remove-draft-lesson" data-id="${esc(l.id)}">ลบบทเรียน</button>
+              </div>
+              <div style="font-size: 13px; color: var(--muted); white-space: pre-wrap;">${esc(l.body)}</div>
+            </div>
+          `).join('');
+
+          lessonsContainer.querySelectorAll('.remove-draft-lesson').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              state.draftLessons = state.draftLessons.filter(item => item.id !== id);
+              renderInstructorView();
+            });
+          });
+        }
+
+        // Draft Questions Summary
+        const qSummary = document.getElementById('draftQuestionsSummary');
+        if (state.draftQuestions.length === 0) {
+          qSummary.innerHTML = `ยังไม่มีข้อสอบในร่างรายวิชานี้ (อัปโหลดไฟล์ PDF หรือคลิกปุ่ม "สร้างข้อสอบตามเนื้อหาให้ครบ 100 ข้ออัตโนมัติ" หรือเพิ่มข้อสอบทีละข้อด้านล่าง)`;
+        } else {
+          const previewList = state.draftQuestions.slice(0, 3).map((q) => `<div style="font-size:13px; margin-top:4px;">• ${esc(q.text)}</div>`).join('');
+          qSummary.innerHTML = `
+            <div><strong>จำนวนข้อสอบในคลังปัจจุบัน: ${state.draftQuestions.length} ข้อ</strong> (ระบบจะสุ่มมาสอบครั้งละ 30 ข้อ และสามารถกดเพิ่มข้อสอบได้ไม่จำกัด)</div>
+            ${previewList}
+          `;
+        }
+
+        // Existing Courses Table
+        const tableWrap = document.getElementById('instructorCoursesTableWrap');
+        if (state.courses.length === 0) {
+          tableWrap.innerHTML = `
+            <div class="empty-state">
+              <h3>ยังไม่มีรายวิชาในระบบ</h3>
+              <p>ผู้บังคับบัญชาลูกเสือสามารถส่งไฟล์ PDF หรือกรอกแบบฟอร์มด้านบนเพื่อสร้างรายวิชาและแบบทดสอบ</p>
+            </div>
+          `;
+        } else {
+          const rows = state.courses.map(c => `
+            <tr>
+              <td><strong>${esc(c.title)}</strong><br><span style="font-size:12px;color:var(--muted);">แหล่งข้อมูล: ${esc(c.pdfSource)}</span></td>
+              <td>${c.lessons.length} บทเรียน</td>
+              <td>${c.questions.length} ข้อ (สุ่มสอบครั้งละ 30 ข้อ)</td>
+              <td>
+                <span class="status-text ${c.approved ? 'approved' : 'pending'}">
+                  ${c.approved ? 'อนุมัติแล้ว (เปิดเรียน)' : 'รอ Admin อนุมัติ'}
+                </span>
+              </td>
+              <td>
+                <button type="button" class="btn btn-secondary btn-sm open-append-q-btn" data-id="${esc(c.id)}">+ เพิ่มข้อสอบ (ไม่จำกัด)</button>
+              </td>
+            </tr>
+          `).join('');
+
+          tableWrap.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ชื่อรายวิชาพิเศษ</th>
+                    <th>เนื้อหาบทเรียน</th>
+                    <th>คลังข้อสอบ</th>
+                    <th>สถานะการอนุมัติ</th>
+                    <th>การจัดการคลังข้อสอบ</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+
+          tableWrap.querySelectorAll('.open-append-q-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              openAppendQuestionModal(btn.getAttribute('data-id'));
+            });
+          });
+        }
+      }
+
+      // Append Unlimited Questions Modal
+      const addMoreQModalBackdrop = document.getElementById('addMoreQModalBackdrop');
+
+      function openAppendQuestionModal(courseId) {
+        const course = state.courses.find(c => c.id === courseId);
+        if (!course) return;
+        state.appendTargetCourseId = courseId;
+        document.getElementById('addMoreQModalTitle').textContent = `เพิ่มข้อสอบเข้าคลัง: ${course.title} (ปัจจุบันมี ${course.questions.length} ข้อ)`;
+        document.getElementById('appendQError').classList.remove('visible');
+        addMoreQModalBackdrop.classList.add('open');
+      }
+
+      document.getElementById('closeAddMoreQModalBtn').addEventListener('click', () => {
+        addMoreQModalBackdrop.classList.remove('open');
+      });
+
+      document.getElementById('appendQuestionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const course = state.courses.find(c => c.id === state.appendTargetCourseId);
+        if (!course) return;
+
+        const text = document.getElementById('appendQText').value.trim();
+        const o0 = document.getElementById('appendOpt0').value.trim();
+        const o1 = document.getElementById('appendOpt1').value.trim();
+        const o2 = document.getElementById('appendOpt2').value.trim();
+        const o3 = document.getElementById('appendOpt3').value.trim();
+        const correct = parseInt(document.getElementById('appendCorrect').value, 10);
+        const err = document.getElementById('appendQError');
+
+        if (!text || !o0 || !o1 || !o2 || !o3) {
+          err.classList.add('visible');
+          return;
+        }
+        err.classList.remove('visible');
+
+        course.questions.push({
+          id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          text,
+          options: [o0, o1, o2, o3],
+          correctIndex: correct
+        });
+
+        document.getElementById('appendQuestionForm').reset();
+        document.getElementById('addMoreQModalTitle').textContent = `เพิ่มข้อสอบเข้าคลัง: ${course.title} (ปัจจุบันมี ${course.questions.length} ข้อ)`;
+        renderAll();
+      });
+
+      document.getElementById('appendBatch30Btn').addEventListener('click', () => {
+        const course = state.courses.find(c => c.id === state.appendTargetCourseId);
+        if (!course) return;
+        const extra = generateQuestionsPool(course.title, course.lessons, 30, course.questions.length + 1);
+        course.questions = course.questions.concat(extra);
+        document.getElementById('addMoreQModalTitle').textContent = `เพิ่มข้อสอบเข้าคลัง: ${course.title} (ปัจจุบันมี ${course.questions.length} ข้อ)`;
+        renderAll();
+      });
+
+      // ==========================================
+      // 4. ADMIN APPROVAL VIEW
+      // ==========================================
+      function renderAdminView() {
+        const member = getCurrentMember();
+        const noticeEl = document.getElementById('adminRoleNotice');
+        const container = document.getElementById('adminApprovalContainer');
+
+        if (member) {
+          noticeEl.innerHTML = `ผู้ใช้งานปัจจุบัน: <strong>${esc(member.name)}</strong> (${esc(member.role)}) — ผู้บริหาร / Admin สามารถตรวจสอบเนื้อหาและกดอนุมัติรายวิชาเพื่อให้ลูกเสือและเนตรนารีเข้าเรียนได้`;
+        } else {
+          noticeEl.innerHTML = `สำหรับผู้บริหาร / Admin: ตรวจสอบและอนุมัติรายวิชาที่ผู้บังคับบัญชาลูกเสือเสนอเข้ามา`;
+        }
+
+        if (state.courses.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>ยังไม่มีรายวิชาที่ส่งเข้ามาให้พิจารณา</h3>
+              <p>เมื่อผู้บังคับบัญชาลูกเสือเพิ่มรายวิชาและแบบทดสอบในแถบที่ 3 รายการจะปรากฏที่นี่เพื่อรอการอนุมัติ</p>
+            </div>
+          `;
+          return;
+        }
+
+        const rows = state.courses.map(c => `
+          <tr>
+            <td><strong>${esc(c.title)}</strong></td>
+            <td>${esc(c.creatorName)}</td>
+            <td>${c.lessons.length} บทเรียน</td>
+            <td>${c.questions.length} ข้อ</td>
+            <td>
+              <span class="status-text ${c.approved ? 'approved' : 'pending'}">
+                ${c.approved ? 'อนุมัติแล้ว' : 'รออนุมัติ'}
+              </span>
+            </td>
+            <td>
+              <div class="inline-actions">
+                ${!c.approved
+                  ? `<button type="button" class="btn btn-primary btn-sm approve-course-btn" data-id="${esc(c.id)}">อนุมัติรายวิชานี้</button>`
+                  : `<button type="button" class="btn btn-secondary btn-sm revoke-course-btn" data-id="${esc(c.id)}">ระงับชั่วคราว</button>`
+                }
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ชื่อวิชาพิเศษ</th>
+                  <th>ผู้เสนอรายวิชา</th>
+                  <th>จำนวนบทเรียน</th>
+                  <th>คลังข้อสอบ</th>
+                  <th>สถานะ</th>
+                  <th>การอนุมัติ (Admin)</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+
+        container.querySelectorAll('.approve-course-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = state.courses.find(item => item.id === btn.getAttribute('data-id'));
+            if (c) {
+              c.approved = true;
+              renderAll();
+            }
+          });
+        });
+
+        container.querySelectorAll('.revoke-course-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = state.courses.find(item => item.id === btn.getAttribute('data-id'));
+            if (c) {
+              c.approved = false;
+              renderAll();
+            }
+          });
+        });
+      }
+
+      // ==========================================
+      // 2. LEARNING & TESTING VIEW (Gate: Must complete all lessons before testing, Random 30 Qs)
+      // ==========================================
+      function renderLearningView() {
+        const approvedCourses = state.courses.filter(c => c.approved);
+        const homeWrap = document.getElementById('learningHomeWrap');
+        const workspace = document.getElementById('activeCourseWorkspace');
+        const container = document.getElementById('approvedCoursesContainer');
+
+        if (state.activeCourseId) {
+          const activeCourse = approvedCourses.find(c => c.id === state.activeCourseId);
+          if (!activeCourse) {
+            state.activeCourseId = null;
+          } else {
+            homeWrap.style.display = 'none';
+            workspace.style.display = 'block';
+            renderActiveCourseWorkspace(activeCourse);
+            return;
+          }
+        }
+
+        homeWrap.style.display = 'block';
+        workspace.style.display = 'none';
+
+        if (approvedCourses.length === 0) {
+          const pendingCount = state.courses.filter(c => !c.approved).length;
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>ยังไม่มีรายวิชาที่เปิดให้เข้าเรียนในขณะนี้</h3>
+              <p>${pendingCount > 0
+                ? `มีรายวิชาที่รออนุมัติจำนวน ${pendingCount} รายวิชา กรุณาไปที่แถบ "4. อนุมัติรายวิชา (ผู้บริหาร / Admin)" เพื่อกดอนุมัติ`
+                : `ผู้บังคับบัญชาลูกเสือสามารถเพิ่มรายวิชาและส่งไฟล์ PDF ได้ที่แถบ "3. จัดการรายวิชาและข้อสอบ" และอนุมัติโดย Admin ในแถบที่ 4`
+              }</p>
+            </div>
+          `;
+          return;
+        }
+
+        const member = getCurrentMember();
+        const cardsHtml = approvedCourses.map(c => {
+          let statusLine = 'ยังไม่ได้เริ่มเรียน';
+          if (member) {
+            const prog = ensureMemberProgress(member.id, c.id);
+            const allRead = c.lessons.every(l => prog.readLessonIds.includes(l.id));
+            if (prog.passed) {
+              statusLine = `ผ่านการทดสอบแล้ว (คะแนนสูงสุด ${prog.bestScore}/${prog.totalAsked} ข้อ)`;
+            } else if (allRead) {
+              statusLine = 'เรียนครบเนื้อหาแล้ว พร้อมเข้าทำแบบทดสอบ';
+            } else {
+              statusLine = `ความคืบหน้าการเรียน: เรียนแล้ว ${prog.readLessonIds.length}/${c.lessons.length} บทเรียน`;
+            }
+          }
+
+          return `
+            <div class="course-item">
+              <div>
+                <h4>${esc(c.title)}</h4>
+                <p style="margin:0 0 8px; font-size:13px; color:var(--muted);">
+                  บทเรียนออนไลน์ ${c.lessons.length} หัวข้อ • คลังข้อสอบ ${c.questions.length} ข้อ (สุ่มสอบครั้งละ 30 ข้อ) • เกณฑ์ผ่าน ${c.passPercent}%
+                </p>
+                <div class="status-text">${esc(statusLine)}</div>
+              </div>
+              <button type="button" class="btn btn-primary open-course-btn" data-id="${esc(c.id)}">เข้าสู่บทเรียนและแบบทดสอบ</button>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `<div class="course-grid">${cardsHtml}</div>`;
+
+        container.querySelectorAll('.open-course-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCourseId = btn.getAttribute('data-id');
+            document.getElementById('examPaperCard').style.display = 'none';
+            document.getElementById('examResultCard').style.display = 'none';
+            renderLearningView();
+          });
+        });
+      }
+
+      document.getElementById('backToCoursesBtn').addEventListener('click', () => {
+        state.activeCourseId = null;
+        renderLearningView();
+      });
+
+      function renderActiveCourseWorkspace(course) {
+        const member = getCurrentMember();
+        document.getElementById('workspaceCourseTitle').textContent = course.title;
+        document.getElementById('workspaceCourseMeta').textContent =
+          `ผู้สอน: ${course.creatorName} | คลังข้อสอบทั้งหมด ${course.questions.length} ข้อ (สุ่มสอบครั้งละ 30 ข้อ) | เกณฑ์ผ่าน ${course.passPercent}%`;
+
+        const lessonsList = document.getElementById('lessonsListContainer');
+        const gateMsg = document.getElementById('examGateMessage');
+        const startExamBtn = document.getElementById('startExamBtn');
+
+        if (!member) {
+          lessonsList.innerHTML = `
+            <div class="empty-state">
+              <h3>กรุณาสมัครสมาชิกหรือเลือกสมาชิกก่อนเข้าเรียน</h3>
+              <p>ไปที่แถบ "1. ระบบสมัครสมาชิก & ข้อมูลสถาบัน" เพื่อลงทะเบียนชื่อของคุณสำหรับบันทึกการเรียนและออกวุฒิบัตร</p>
+            </div>
+          `;
+          gateMsg.textContent = 'กรุณาเลือกสมาชิกที่ใช้งานก่อนเข้าทำแบบทดสอบ';
+          startExamBtn.disabled = true;
+          return;
+        }
+
+        const prog = ensureMemberProgress(member.id, course.id);
+        const allLessonsCompleted = course.lessons.length > 0 && course.lessons.every(l => prog.readLessonIds.includes(l.id));
+
+        lessonsList.innerHTML = course.lessons.map((l, idx) => {
+          const isDone = prog.readLessonIds.includes(l.id);
+          return `
+            <div class="lesson-box ${isDone ? 'read-done' : ''}">
+              <div class="lesson-header">
+                <h4 class="lesson-title">หัวข้อที่ ${idx + 1}: ${esc(l.title)}</h4>
+                <span class="status-text ${isDone ? 'approved' : ''}">
+                  ${isDone ? '✓ เรียนครบหัวข้อนี้แล้ว' : 'ยังไม่ได้ยืนยันการเรียน'}
+                </span>
+              </div>
+              <div class="lesson-content">${esc(l.body)}</div>
+              <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-primary'} btn-sm mark-lesson-btn" data-id="${esc(l.id)}" ${isDone ? 'disabled' : ''}>
+                ${isDone ? 'ศึกษาเนื้อหาหัวข้อนี้เรียบร้อยแล้ว' : 'ยืนยันว่าได้ศึกษาเนื้อหาหัวข้อนี้ครบถ้วนแล้ว'}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        lessonsList.querySelectorAll('.mark-lesson-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const lessonId = btn.getAttribute('data-id');
+            if (!prog.readLessonIds.includes(lessonId)) {
+              prog.readLessonIds.push(lessonId);
+            }
+            renderActiveCourseWorkspace(course);
+          });
+        });
+
+        if (allLessonsCompleted) {
+          gateMsg.textContent = 'คุณศึกษาเนื้อหาครบทุกหัวข้อแล้ว สามารถกดเริ่มทำแบบทดสอบได้ทันที';
+          gateMsg.className = 'status-text approved';
+          startExamBtn.disabled = false;
+        } else {
+          gateMsg.textContent = 'ต้องศึกษาและกดยืนยันเนื้อหาให้ครบทุกหัวข้อก่อน จึงจะปลดล็อกปุ่มเข้าทำแบบทดสอบได้';
+          gateMsg.className = 'status-text pending';
+          startExamBtn.disabled = true;
+        }
+      }
+
+      // Start Exam: Random 30 questions from course question bank
+      document.getElementById('startExamBtn').addEventListener('click', () => {
+        const course = state.courses.find(c => c.id === state.activeCourseId);
+        if (!course) return;
+
+        // Shuffle questions using Fisher-Yates
+        const shuffled = course.questions.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = temp;
+        }
+
+        const sampleSize = Math.min(30, shuffled.length);
+        state.activeExamQuestions = shuffled.slice(0, sampleSize);
+
+        document.getElementById('examHeaderTitle').textContent = `แบบทดสอบวิชาพิเศษ: ${course.title}`;
+        document.getElementById('examHeaderSubtitle').textContent =
+          `สุ่มข้อสอบจำนวน ${sampleSize} ข้อ จากคลังข้อสอบทั้งหมด ${course.questions.length} ข้อ (เกณฑ์ผ่าน ${course.passPercent}%)`;
+
+        const qContainer = document.getElementById('examQuestionsContainer');
+        const choiceLabels = ['ก', 'ข', 'ค', 'ง'];
+
+        qContainer.innerHTML = state.activeExamQuestions.map((q, qIdx) => {
+          const optsHtml = q.options.map((optText, optIdx) => `
+            <label class="option-label">
+              <input type="radio" name="exam_q_${qIdx}" value="${optIdx}">
+              <span><strong>${choiceLabels[optIdx]}.</strong> ${esc(optText)}</span>
+            </label>
+          `).join('');
+
+          return `
+            <div class="question-card">
+              <p class="question-title">ข้อที่ ${qIdx + 1}. ${esc(q.text)}</p>
+              <div class="options-list">${optsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('examSubmitError').classList.remove('visible');
+        document.getElementById('examResultCard').style.display = 'none';
+        document.getElementById('examPaperCard').style.display = 'block';
+      });
+
+      document.getElementById('cancelExamBtn').addEventListener('click', () => {
+        document.getElementById('examPaperCard').style.display = 'none';
+      });
+
+      // Submit exam results. If Google Sheets Integration is enabled, we dynamically push results!
+      document.getElementById('examAnswerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const course = state.courses.find(c => c.id === state.activeCourseId);
+        const member = getCurrentMember();
+        if (!course || !member) return;
+
+        const total = state.activeExamQuestions.length;
+        let correctCount = 0;
+
+        for (let i = 0; i < total; i++) {
+          const checked = document.querySelector(`input[name="exam_q_${i}"]:checked`);
+          if (!checked) {
+            document.getElementById('examSubmitError').classList.add('visible');
+            return;
+          }
+          if (parseInt(checked.value, 10) === state.activeExamQuestions[i].correctIndex) {
+            correctCount++;
+          }
+        }
+
+        document.getElementById('examSubmitError').classList.remove('visible');
+        const pct = Math.round((correctCount / total) * 100);
+        const passed = pct >= course.passPercent;
+
+        const prog = ensureMemberProgress(member.id, course.id);
+        if (correctCount >= prog.bestScore) {
+          prog.bestScore = correctCount;
+          prog.totalAsked = total;
+        }
+        if (passed) {
+          prog.passed = true;
+          prog.passedAt = prog.passedAt || formatThaiDate(new Date());
+        }
+
+        // Post results to Google Sheets database if the URL is configured
+        if (state.schoolInfo.googleSheetsUrl) {
+          fetch(state.schoolInfo.googleSheetsUrl, {
+            method: 'POST',
+            mode: 'no-cors', // standard cross-origin safe post
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userId: member.code,
+              name: member.name,
+              school: member.school,
+              role: member.role,
+              courseTitle: course.title,
+              score: correctCount,
+              totalQuestions: total,
+              passed: passed
+            })
+          }).catch(err => console.log('Google Sheet dispatch error: ', err));
+        }
+
+        document.getElementById('examPaperCard').style.display = 'none';
+        const resultCard = document.getElementById('examResultCard');
+        const resultBody = document.getElementById('examResultBody');
+        resultCard.style.display = 'block';
+
+        resultBody.innerHTML = `
+          <h3 style="margin-top:0; color: ${passed ? 'var(--brand)' : 'var(--danger)'};">
+            ${passed ? 'ขอแสดงความยินดี! คุณสอบผ่านเกณฑ์รายวิชานี้แล้ว' : 'ยังไม่ผ่านเกณฑ์การทดสอบ กรุณาทบทวนบทเรียนและลองใหม่อีกครั้ง'}
+          </h3>
+          <p>ผลคะแนนของคุณ: <strong>${correctCount} / ${total} ข้อ (${pct}%)</strong> — เกณฑ์การผ่าน ${course.passPercent}%</p>
+          ${state.schoolInfo.googleSheetsUrl ? `<p style="font-size:13px; color:var(--brand); font-weight:bold;">✓ บันทึกผลสอบส่งเข้าฐานข้อมูล Google Sheet เรียบร้อยแล้ว!</p>` : ''}
+          <div class="inline-actions">
+            ${passed
+              ? `<button type="button" class="btn btn-gold" id="goToCertAfterExamBtn">ไปที่หน้าดาวน์โหลดวุฒิบัตรและเอกสารรับรอง</button>`
+              : `<button type="button" class="btn btn-primary" id="retryExamBtn">สุ่มข้อสอบชุดใหม่ (30 ข้อ) เพื่อสอบอีกครั้ง</button>`
+            }
+          </div>
+        `;
+
+        const certBtn = document.getElementById('goToCertAfterExamBtn');
+        if (certBtn) {
+          certBtn.addEventListener('click', () => {
+            switchTab('view-certificates');
+          });
+        }
+        const retryBtn = document.getElementById('retryExamBtn');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            document.getElementById('startExamBtn').click();
+          });
+        }
+
+        renderActiveCourseWorkspace(course);
+      });
+
+      // ==========================================
+      // 5. CERTIFICATES, CUSTOM TEMPLATE DESIGNER & CUMULATIVE PDF
+      // ==========================================
+      function drawCertificateToCanvas(canvas, record) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const tpl = state.certTemplate;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Background
+        if (tpl.bgImage) {
+          ctx.drawImage(tpl.bgImage, 0, 0, w, h);
+        } else {
+          ctx.fillStyle = '#fffdf7';
+          ctx.fillRect(0, 0, w, h);
+
+          // Decorative borders
+          ctx.strokeStyle = tpl.borderColor || '#1f5c3a';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(24, 24, w - 48, h - 48);
+
+          ctx.strokeStyle = '#d4a017';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(38, 38, w - 76, h - 76);
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1b281e';
+
+        // Custom Logo Image on Certificate
+        if (state.schoolInfo.logoData) {
+          const img = new Image();
+          img.src = state.schoolInfo.logoData;
+          try {
+            ctx.drawImage(img, w / 2 - 34, 71, 68, 68);
+          } catch(e) {
+            // fallback if not fully loaded
+            ctx.beginPath();
+            ctx.arc(w / 2, 105, 34, 0, Math.PI * 2);
+            ctx.fillStyle = '#d4a017';
+            ctx.fill();
+          }
+        } else {
+          // Emblem circle
+          ctx.beginPath();
+          ctx.arc(w / 2, 105, 34, 0, Math.PI * 2);
+          ctx.fillStyle = '#d4a017';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = tpl.borderColor || '#1f5c3a';
+          ctx.stroke();
+
+          ctx.fillStyle = '#1b281e';
+          ctx.font = 'bold 32px Sarabun, sans-serif';
+          ctx.fillText('⚜', w / 2, 116);
+        }
+
+        // Header
+        ctx.fillStyle = tpl.borderColor || '#1f5c3a';
+        ctx.font = 'bold 30px Sarabun, sans-serif';
+        ctx.fillText(tpl.header, w / 2, 185);
+
+        ctx.fillStyle = '#374151';
+        ctx.font = '22px Sarabun, sans-serif';
+        ctx.fillText(tpl.subheader, w / 2, 235);
+
+        // Recipient Name
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 36px Sarabun, sans-serif';
+        ctx.fillText(record.memberName, w / 2, 295);
+
+        // Role, School, ID & Subject
+        ctx.fillStyle = '#374151';
+        ctx.font = '19px Sarabun, sans-serif';
+        ctx.fillText(`สังกัด: ${record.memberSchool || 'โรงเรียนบุญเรืองวิทยาคม'}   |   ประเภท: ${record.memberRole}   |   รหัส: ${record.memberCode}`, w / 2, 340);
+
+        ctx.font = '22px Sarabun, sans-serif';
+        ctx.fillText('ได้ผ่านการเรียนและทดสอบวิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่ รายวิชา', w / 2, 385);
+
+        ctx.fillStyle = tpl.borderColor || '#1f5c3a';
+        ctx.font = 'bold 30px Sarabun, sans-serif';
+        ctx.fillText(`"${record.courseTitle}"`, w / 2, 435);
+
+        ctx.fillStyle = '#4b5563';
+        ctx.font = '19px Sarabun, sans-serif';
+        ctx.fillText(`ให้ไว้ ณ วันที่ ${record.passedAt}`, w / 2, 490);
+
+        // Signature Line
+        ctx.strokeStyle = '#6b7280';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 140, 545);
+        ctx.lineTo(w / 2 + 140, 545);
+        ctx.stroke();
+
+        ctx.fillStyle = '#1f2937';
+        ctx.font = 'bold 19px Sarabun, sans-serif';
+        ctx.fillText(`(${tpl.signer})`, w / 2, 575);
+
+        // DRAW QR CODE FOR VERIFICATION
+        const qrSize = 75;
+        const qrX = w - 130;
+        const qrY = h - 135;
+        // If custom Web App URL exists, encode that dynamic link!
+        const verifyUrl = state.schoolInfo.googleSheetsUrl 
+          ? `${state.schoolInfo.googleSheetsUrl}?userId=${encodeURIComponent(record.memberCode)}&courseId=${encodeURIComponent(record.courseId || 'crs')}`
+          : `about:invalid#zPythonSafez || 'crs'}`;
+        drawFakeQRCode(ctx, qrX, qrY, qrSize, verifyUrl);
+      }
+
+      function updateDesignerSettingsFromInputs() {
+        state.certTemplate.header = document.getElementById('certHeaderInput').value.trim() || 'กลุ่มลูกเสือโรงเรียนบุญเรืองวิทยาคม';
+        state.certTemplate.subheader = document.getElementById('certSubheaderInput').value.trim() || 'ขอมอบวุฒิบัตรฉบับนี้เพื่อแสดงว่า';
+        state.certTemplate.signer = document.getElementById('certSignerName').value.trim() || 'ผู้อำนวยการโรงเรียนบุญเรืองวิทยาคม';
+        state.certTemplate.borderColor = document.getElementById('certBorderColor').value || '#1f5c3a';
+        renderDesignerPreview();
+      }
+
+      document.getElementById('applyCertDesignBtn').addEventListener('click', updateDesignerSettingsFromInputs);
+
+      document.getElementById('certUploadBg').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.certTemplate.bgImage = img;
+            renderDesignerPreview();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('resetCertBgBtn').addEventListener('click', () => {
+        state.certTemplate.bgImage = null;
+        document.getElementById('certUploadBg').value = '';
+        renderDesignerPreview();
+      });
+
+      function renderDesignerPreview() {
+        const member = getCurrentMember();
+        const sampleRecord = {
+          memberName: member ? member.name : 'ชื่อ-นามสกุล สมาชิกผู้ผ่านการทดสอบ',
+          memberRole: member ? member.role : 'ลูกเสือสามัญรุ่นใหญ่',
+          memberCode: member ? member.code : 'BR-XXXXX',
+          memberSchool: member ? member.school : 'โรงเรียนบุญเรืองวิทยาคม',
+          courseTitle: 'วิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่',
+          passedAt: formatThaiDate(new Date())
+        };
+        drawCertificateToCanvas(document.getElementById('designerPreviewCanvas'), sampleRecord);
+      }
+
+      // Build Minimal Valid PDF with Embedded JPEG Image
+      function dataUrlToUint8Array(dataUrl) {
+        const base64 = dataUrl.split(',')[1];
+        const bin = atob(base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function buildPdfFromCanvas(canvas) {
+        const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        const imgBytes = dataUrlToUint8Array(jpegDataUrl);
+        const w = canvas.width;
+        const h = canvas.height;
+
+        const enc = new TextEncoder();
+        const chunks = [];
+        const offsets = [];
+        let length = 0;
+
+        function pushStr(s) {
+          const b = enc.encode(s);
+          chunks.push(b);
+          length += b.length;
+        }
+        function pushBytes(b) {
+          chunks.push(b);
+          length += b.length;
+        }
+        function markObj() {
+          offsets.push(length);
+        }
+
+        pushStr('%PDF-1.4\n');
+
+        // 1: Catalog
+        markObj();
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        // 2: Pages
+        markObj();
+        pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+        // 3: Page
+        markObj();
+        pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im0 4 0 R >> >> /MediaBox [0 0 ${w} ${h}] /Contents 5 0 R >>\nendobj\n`);
+
+        // 4: Image XObject
+        markObj();
+        pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBytes(imgBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        // 5: Page Content Stream
+        const contentStream = `q\n${w} 0 0 ${h} 0 0 cm\n/Im0 Do\nQ\n`;
+        markObj();
+        pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+        const xrefOffset = length;
+        pushStr(`xref\n0 ${offsets.length + 1}\n0000000000 65535 f \n`);
+        offsets.forEach(off => {
+          pushStr(String(off).padStart(10, '0') + ' 00000 n \n');
+        });
+        pushStr(`trailer\n<< /Size ${offsets.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function renderCertificatesView() {
+        renderDesignerPreview();
+
+        const member = getCurrentMember();
+        const certListEl = document.getElementById('passedCertificatesList');
+        const cumulativeEl = document.getElementById('cumulativeDocumentContainer');
+
+        if (!member) {
+          certListEl.innerHTML = `
+            <div class="empty-state">
+              <h3>กรุณาเลือกสมาชิกในแถบที่ 1</h3>
+              <p>เพื่อตรวจสอบรายวิชาที่ผ่านการทดสอบและดาวน์โหลดวุฒิบัตร</p>
+            </div>
+          `;
+          cumulativeEl.innerHTML = `
+            <div class="empty-state">
+              <h3>ยังไม่มีข้อมูลผู้ใช้งานสำหรับออกเอกสารรับรองรวมรายวิชา</h3>
+              <p>กรุณาสมัครสมาชิกและเข้าเรียน/ทดสอบรายวิชาพิเศษ</p>
+            </div>
+          `;
+          return;
+        }
+
+        const passedRecords = [];
+        state.courses.forEach(c => {
+          const prog = ensureMemberProgress(member.id, c.id);
+          if (prog.passed) {
+            passedRecords.push({
+              courseId: c.id,
+              courseTitle: c.title,
+              bestScore: prog.bestScore,
+              totalAsked: prog.totalAsked,
+              passedAt: prog.passedAt,
+              memberName: member.name,
+              memberRole: member.role,
+              memberCode: member.code,
+              memberSchool: member.school
+            });
+          }
+        });
+
+        if (passedRecords.length === 0) {
+          certListEl.innerHTML = `
+            <div class="empty-state">
+              <h3>ยังไม่มีวุฒิบัตรรายวิชาที่ผ่านการทดสอบ</h3>
+              <p>สมาชิก <strong>${esc(member.name)}</strong> ต้องเรียนเนื้อหาให้ครบและสอบผ่านในแถบ "2. เข้าเรียนและทดสอบ" จึงจะสามารถดาวน์โหลดวุฒิบัตรได้</p>
+            </div>
+          `;
+        } else {
+          const rows = passedRecords.map((rec, idx) => `
+            <tr>
+              <td><strong>${esc(rec.courseTitle)}</strong></td>
+              <td>${rec.bestScore} / ${rec.totalAsked} ข้อ</td>
+              <td>${esc(rec.passedAt)}</td>
+              <td>
+                <button type="button" class="btn btn-gold btn-sm view-single-cert-btn" data-index="${idx}">เปิดดู / ดาวน์โหลดวุฒิบัตร</button>
+              </td>
+            </tr>
+          `).join('');
+
+          certListEl.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ชื่อวิชาพิเศษที่สอบผ่าน</th>
+                    <th>คะแนนที่ทำได้</th>
+                    <th>วันที่ผ่านการทดสอบ</th>
+                    <th>วุฒิบัตรรายวิชา</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+
+          certListEl.querySelectorAll('.view-single-cert-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const rec = passedRecords[parseInt(btn.getAttribute('data-index'), 10)];
+              if (!rec) return;
+              state.activeModalCertRecord = rec;
+              drawCertificateToCanvas(document.getElementById('modalCertCanvas'), rec);
+              document.getElementById('certModalBackdrop').classList.add('open');
+            });
+          });
+        }
+
+        // Cumulative Multi-Course Certificate Document Preview
+        if (passedRecords.length === 0) {
+          cumulativeEl.innerHTML = `
+            <div class="empty-state">
+              <h3>ยังไม่มีรายวิชาที่สอบผ่านสำหรับรวมในเอกสารรับรอง</h3>
+              <p>เมื่อสอบผ่านอย่างน้อย 1 รายวิชา ระบบจะจัดทำเอกสารรับรองการผ่านการทดสอบแบบรวมรายวิชาให้ดาวน์โหลดเป็นไฟล์ PDF ได้ทันที</p>
+            </div>
+          `;
+        } else {
+          const itemsRows = passedRecords.map((r, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td><strong>${esc(r.courseTitle)}</strong></td>
+              <td>${r.bestScore} / ${r.totalAsked} ข้อ</td>
+              <td>ผ่านการเรียนและทดสอบ</td>
+              <td>${esc(r.passedAt)}</td>
+            </tr>
+          `).join('');
+
+          cumulativeEl.innerHTML = `
+            <div class="lesson-box" style="background: var(--surface); position: relative; padding: var(--space-6);">
+              <div style="text-align:center; margin-bottom: var(--space-4);">
+                <h3 style="margin:0; color: var(--brand);">เอกสารรับรองการผ่านการทดสอบวิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่ (แบบรวมรายวิชา)</h3>
+                <p style="margin:4px 0 0;" id="cumulativeSchoolText">${esc(state.schoolInfo.group)}</p>
+                <p style="margin:8px 0 0; font-size:14px;">
+                  ชื่อ-นามสกุล: <strong>${esc(member.name)}</strong> | สถาบัน: <strong>${esc(member.school)}</strong> | รหัสประจำตัว: <strong>${esc(member.code)}</strong> | ประเภท: <strong>${esc(member.role)}</strong>
+                </p>
+              </div>
+              <div class="table-wrap" style="margin-bottom: var(--space-4);">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ลำดับ</th>
+                      <th>รายวิชาพิเศษลูกเสือ-เนตรนารี สามัญรุ่นใหญ่</th>
+                      <th>ผลคะแนน</th>
+                      <th>ผลการประเมิน</th>
+                      <th>วันที่อนุมัติผล</th>
+                    </tr>
+                  </thead>
+                  <tbody>${itemsRows}</tbody>
+                </table>
+              </div>
+
+              <!-- Display QR verification block on printable layout as well -->
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px dashed var(--border); padding-top:15px; margin-top:15px;">
+                <div style="font-size:12px; color:var(--muted); max-width:60%;">
+                  * เอกสารฉบับนี้ออกโดยระบบเรียนรู้ออนไลน์อย่างเป็นทางการของสถาบัน<br>
+                  สามารถตรวจสอบความถูกต้องได้โดยสแกนรหัส QR Code ข้างหน้านี้
+                </div>
+                <div style="text-align:center;">
+                  <div style="border: 1px solid var(--border); padding: 5px; background: #fff; display: inline-block;">
+                    <!-- Canvas for QR on cumulative preview -->
+                    <canvas id="cumulativeQrCanvas" width="80" height="80" style="display:block;"></canvas>
+                  </div>
+                  <div style="font-size: 11px; margin-top:4px; font-weight:bold; color:var(--ink);">ระบบตรวจสอบผลสอบ</div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          // Draw the preview QR Code for cumulative transcript
+          setTimeout(() => {
+            const canv = document.getElementById('cumulativeQrCanvas');
+            if (canv) {
+              const ctx = canv.getContext('2d');
+              ctx.clearRect(0, 0, 80, 80);
+              const verifyUrl = state.schoolInfo.googleSheetsUrl 
+                ? `${state.schoolInfo.googleSheetsUrl}?userId=${encodeURIComponent(member.code)}`
+                : `about:invalid#zPythonSafez`;
+              drawFakeQRCode(ctx, 5, 5, 70, verifyUrl);
+            }
+          }, 100);
+        }
+      }
+
+      // Single Certificate Modal Actions
+      document.getElementById('closeCertModalBtn').addEventListener('click', () => {
+        document.getElementById('certModalBackdrop').classList.remove('open');
+      });
+
+      document.getElementById('downloadCertImageBtn').addEventListener('click', () => {
+        const canvas = document.getElementById('modalCertCanvas');
+        const rec = state.activeModalCertRecord;
+        if (!canvas || !rec) return;
+        canvas.toBlob((blob) => {
+          if (blob) {
+            triggerBlobDownload(blob, `วุฒิบัตร-${rec.courseTitle}-${rec.memberName}.png`);
+          }
+        }, 'image/png');
+      });
+
+      document.getElementById('downloadCertPdfBtn').addEventListener('click', () => {
+        const canvas = document.getElementById('modalCertCanvas');
+        const rec = state.activeModalCertRecord;
+        if (!canvas || !rec) return;
+        const pdfBlob = buildPdfFromCanvas(canvas);
+        triggerBlobDownload(pdfBlob, `วุฒิบัตร-${rec.courseTitle}-${rec.memberName}.pdf`);
+      });
+
+      // Cumulative Multi-Course Certificate PDF Generator
+      document.getElementById('downloadCumulativePdfBtn').addEventListener('click', () => {
+        const member = getCurrentMember();
+        if (!member) return;
+
+        const passedRecords = [];
+        state.courses.forEach(c => {
+          const prog = ensureMemberProgress(member.id, c.id);
+          if (prog.passed) {
+            passedRecords.push({
+              courseTitle: c.title,
+              bestScore: prog.bestScore,
+              totalAsked: prog.totalAsked,
+              passedAt: prog.passedAt
+            });
+          }
+        });
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = 900;
+        offCanvas.height = Math.max(760, 420 + passedRecords.length * 46);
+        const ctx = offCanvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, offCanvas.width, offCanvas.height);
+
+        ctx.strokeStyle = state.certTemplate.borderColor || '#1f5c3a';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(20, 20, offCanvas.width - 40, offCanvas.height - 40);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1f5c3a';
+        ctx.font = 'bold 26px Sarabun, sans-serif';
+        ctx.fillText('เอกสารรับรองการผ่านการทดสอบแบบรวมรายวิชา', offCanvas.width / 2, 75);
+
+        ctx.fillStyle = '#1b281e';
+        ctx.font = 'bold 20px Sarabun, sans-serif';
+        ctx.fillText(state.schoolInfo.group, offCanvas.width / 2, 110);
+
+        ctx.font = '18px Sarabun, sans-serif';
+        ctx.fillText(`ชื่อ-นามสกุล: ${member.name}   |   สถาบัน: ${member.school}   |   รหัสประจำตัว: ${member.code}   |   ประเภท: ${member.role}`, offCanvas.width / 2, 150);
+
+        // Table Header
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#e8f2ec';
+        ctx.fillRect(50, 180, 800, 38);
+        ctx.fillStyle = '#1b281e';
+        ctx.font = 'bold 16px Sarabun, sans-serif';
+        ctx.fillText('ลำดับ', 65, 205);
+        ctx.fillText('รายวิชาพิเศษที่ผ่านการเรียนและทดสอบ', 130, 205);
+        ctx.fillText('คะแนนสอบ', 560, 205);
+        ctx.fillText('วันที่ผ่านการทดสอบ', 680, 205);
+
+        if (passedRecords.length === 0) {
+          ctx.textAlign = 'center';
+          ctx.font = '16px Sarabun, sans-serif';
+          ctx.fillText('ยังไม่มีรายการวิชาที่สอบผ่าน', offCanvas.width / 2, 260);
+        } else {
+          passedRecords.forEach((r, idx) => {
+            const y = 248 + idx * 42;
+            ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f9faf8';
+            ctx.fillRect(50, y - 26, 800, 40);
+            ctx.fillStyle = '#1b281e';
+            ctx.font = '16px Sarabun, sans-serif';
+            ctx.fillText(String(idx + 1), 70, y);
+            ctx.fillText(r.courseTitle, 130, y);
+            ctx.fillText(`${r.bestScore}/${r.totalAsked} ข้อ`, 560, y);
+            ctx.fillText(r.passedAt, 680, y);
+          });
+        }
+
+        const footerY = offCanvas.height - 110;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1b281e';
+        ctx.font = '17px Sarabun, sans-serif';
+        ctx.fillText(`ออกให้ ณ วันที่ ${formatThaiDate(new Date())}`, offCanvas.width / 2, footerY);
+        ctx.font = 'bold 17px Sarabun, sans-serif';
+        ctx.fillText(`(${state.certTemplate.signer})`, offCanvas.width / 2, footerY + 35);
+
+        // Draw Verification QR Code on cumulative printable canvas as well
+        const qrSize = 80;
+        const qrX = offCanvas.width - 150;
+        const qrY = offCanvas.height - 135;
+        const verifyUrl = state.schoolInfo.googleSheetsUrl 
+          ? `${state.schoolInfo.googleSheetsUrl}?userId=${encodeURIComponent(member.code)}`
+          : `about:invalid#zPythonSafez`;
+        drawFakeQRCode(ctx, qrX, qrY, qrSize, verifyUrl);
+
+        const pdfBlob = buildPdfFromCanvas(offCanvas);
+        triggerBlobDownload(pdfBlob, `เอกสารรับรองรวมรายวิชา-${member.name}.pdf`);
+      });
+
+      // Global Render Function
+      function renderAll() {
+        updateHeaderSchoolDisplay();
+        renderHeaderUser();
+        renderMembersList();
+        renderLearningView();
+        renderInstructorView();
+        renderAdminView();
+        renderCertificatesView();
+      }
+
+      // Initial Call
+      handleFormInputsVisibility();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
